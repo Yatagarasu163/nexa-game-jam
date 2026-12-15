@@ -27,7 +27,6 @@ enum FurnitureState {
 	DRAGGING,
 	IN_WORLD
 }
-
 func _process(_delta: float) -> void:
 	if is_interactable: 
 		if Input.is_action_just_pressed("Click"):
@@ -43,7 +42,15 @@ func _process(_delta: float) -> void:
 				previous_position = global_position
 			start_swing()
 		if Input.is_action_just_pressed("Rotate"):
-			sprite.rotation_degrees += 90
+			if rotation_tween:
+				rotation_tween.kill()
+			rotation_tween = create_tween()
+			rotation_tween.tween_property(
+				sprite,
+				"rotation_degrees",
+				sprite.rotation_degrees + 90,
+				0.1
+			)
 	if Input.is_action_just_released("Click") and is_picked_up:
 		if global_position != previous_position:
 			global_position = lerp(global_position , get_global_mouse_position(), SMOOTHING_FACTOR)
@@ -85,11 +92,10 @@ func _on_area_2d_mouse_exited() -> void:
 
 
 func rotate_painting(target_rotation: float) -> void:
-	if rotation_tween: 
-		rotation_tween.kill()
-
-	rotation_tween = create_tween()
-	rotation_tween.tween_property(
+	if swing_tween: 
+		swing_tween.kill()
+	swing_tween = create_tween()
+	swing_tween.tween_property(
 		pivot, "rotation", target_rotation, 0.2
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
