@@ -6,7 +6,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jqmmp"]
 size = Vector2(128, 128)
 
-[node name="Furniture" type="Node2D" unique_id=1107894232]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11oyi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dnkp"]
+size = Vector2(50, 20)
+
+[node name="Furniture" type="Node2D" unique_id=1107894232 groups=["Furniture"]]
 script = ExtResource("1_5f365")
 SMOOTHING_FACTOR = 0.09
 swing_angle = 15.0
@@ -17,13 +22,24 @@ position = Vector2(0, -53)
 
 [node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=1943461543]
 position = Vector2(0, 53)
+rotation = -0.00032437386
 texture = ExtResource("2_catgl")
 
-[node name="Area2D" type="Area2D" parent="Pivot" unique_id=45296329]
-position = Vector2(0, 53)
+[node name="Area2D" type="Area2D" parent="Pivot/Sprite2D" unique_id=45296329]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Area2D" unique_id=1345548043]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Sprite2D/Area2D" unique_id=1345548043]
 shape = SubResource("RectangleShape2D_jqmmp")
 
-[connection signal="mouse_entered" from="Pivot/Area2D" to="." method="_on_area_2d_mouse_entered"]
-[connection signal="mouse_exited" from="Pivot/Area2D" to="." method="_on_area_2d_mouse_exited"]
+[node name="Start of Furniture" type="ShapeCast2D" parent="Pivot/Sprite2D" unique_id=350324550]
+position = Vector2(0, -54)
+rotation = 3.1415927
+shape = SubResource("RectangleShape2D_11oyi")
+
+[node name="End of Furniture" type="ShapeCast2D" parent="Pivot/Sprite2D" unique_id=615496646]
+position = Vector2(0, 52)
+shape = SubResource("RectangleShape2D_7dnkp")
+
+[connection signal="area_entered" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="mouse_entered" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_mouse_exited"]

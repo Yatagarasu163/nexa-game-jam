@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cler8n30bncry"]
+
+[ext_resource type="Script" uid="uid://dkr5qiwduyahi" path="res://Scripts/furniture_slot.gd" id="1_u1mhg"]
+
+[node name="Control" type="Control" unique_id=115646666]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 3
+script = ExtResource("1_u1mhg")

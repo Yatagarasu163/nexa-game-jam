@@ -1,5 +1,11 @@
 [gd_scene format=3 uid="uid://1o6dat12jyeb"]
 
+[ext_resource type="Script" uid="uid://x0j2ffa7k7ys" path="res://Scripts/furniture_bar.gd" id="1_65txg"]
+[ext_resource type="PackedScene" uid="uid://cler8n30bncry" path="res://Prefabs/Inventory Slot.tscn" id="2_gijap"]
+
+[sub_resource type="Theme" id="Theme_7dnkp"]
+default_base_scale = 1.0
+
 [node name="FurnitureBar" type="Control" unique_id=1744388591]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +13,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_65txg")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1081391920]
 follow_viewport_enabled = true
@@ -16,4 +23,35 @@ offset_left = -1.0
 offset_top = 527.0
 offset_right = 1159.0
 offset_bottom = 646.0
-color = Color(0.47058824, 0.83137256, 0.7882353, 0.34117648)
+color = Color(5.583167e-06, 0.8741362, 0.7829308, 1)
+
+[node name="Inventory" type="HBoxContainer" parent="CanvasLayer" unique_id=1202823774]
+z_index = 2
+custom_maximum_size = Vector2(700, 500)
+propagate_maximum_size = false
+clip_contents = true
+offset_left = 183.0
+offset_top = 529.0
+offset_right = 883.0
+offset_bottom = 605.0
+theme = SubResource("Theme_7dnkp")
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Control" parent="CanvasLayer/Inventory" unique_id=115646666 instance=ExtResource("2_gijap")]
+layout_mode = 2
+
+[node name="Control2" parent="CanvasLayer/Inventory" unique_id=1075235367 instance=ExtResource("2_gijap")]
+layout_mode = 2
+
+[node name="Control3" parent="CanvasLayer/Inventory" unique_id=577716303 instance=ExtResource("2_gijap")]
+layout_mode = 2
+
+[node name="Control4" parent="CanvasLayer/Inventory" unique_id=965051539 instance=ExtResource("2_gijap")]
+layout_mode = 2
+
+[node name="Control5" parent="CanvasLayer/Inventory" unique_id=728354767 instance=ExtResource("2_gijap")]
+layout_mode = 2
+
+[connection signal="mouse_entered" from="CanvasLayer/ColorRect" to="." method="_on_mouse_enter"]
+[connection signal="mouse_exited" from="CanvasLayer/ColorRect" to="." method="_on_mouse_exit"]

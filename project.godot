@@ -15,10 +15,19 @@ run/main_scene="uid://0v8b4dnkkpka"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameManager="*uid://byt8f2tol2qny"
+
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[global_group]
+
+Furniture=""
+"Drag Layer"=""
 
 [input]
 
