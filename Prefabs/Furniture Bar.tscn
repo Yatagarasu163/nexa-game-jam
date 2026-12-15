@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://1o6dat12jyeb"]
 
 [ext_resource type="Script" uid="uid://x0j2ffa7k7ys" path="res://Scripts/furniture_bar.gd" id="1_65txg"]
-[ext_resource type="Script" uid="uid://dkr5qiwduyahi" path="res://Scripts/furniture_slot.gd" id="2_gijap"]
+[ext_resource type="PackedScene" uid="uid://cler8n30bncry" path="res://Prefabs/Inventory Slot.tscn" id="2_gijap"]
 
 [sub_resource type="Theme" id="Theme_7dnkp"]
 default_base_scale = 1.0
@@ -38,30 +38,20 @@ theme = SubResource("Theme_7dnkp")
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="Control" type="Control" parent="CanvasLayer/Inventory" unique_id=1343631598]
+[node name="Control" parent="CanvasLayer/Inventory" unique_id=115646666 instance=ExtResource("2_gijap")]
 layout_mode = 2
-size_flags_horizontal = 3
-script = ExtResource("2_gijap")
 
-[node name="Control2" type="Control" parent="CanvasLayer/Inventory" unique_id=1720622916]
+[node name="Control2" parent="CanvasLayer/Inventory" unique_id=1075235367 instance=ExtResource("2_gijap")]
 layout_mode = 2
-size_flags_horizontal = 3
-script = ExtResource("2_gijap")
 
-[node name="Control3" type="Control" parent="CanvasLayer/Inventory" unique_id=993002309]
+[node name="Control3" parent="CanvasLayer/Inventory" unique_id=577716303 instance=ExtResource("2_gijap")]
 layout_mode = 2
-size_flags_horizontal = 3
-script = ExtResource("2_gijap")
 
-[node name="Control4" type="Control" parent="CanvasLayer/Inventory" unique_id=214227496]
+[node name="Control4" parent="CanvasLayer/Inventory" unique_id=965051539 instance=ExtResource("2_gijap")]
 layout_mode = 2
-size_flags_horizontal = 3
-script = ExtResource("2_gijap")
 
-[node name="Control5" type="Control" parent="CanvasLayer/Inventory" unique_id=612455110]
+[node name="Control5" parent="CanvasLayer/Inventory" unique_id=728354767 instance=ExtResource("2_gijap")]
 layout_mode = 2
-size_flags_horizontal = 3
-script = ExtResource("2_gijap")
 
 [connection signal="mouse_entered" from="CanvasLayer/ColorRect" to="." method="_on_mouse_enter"]
 [connection signal="mouse_exited" from="CanvasLayer/ColorRect" to="." method="_on_mouse_exit"]
