@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bef3477kogsp6"]
+
+[ext_resource type="Script" uid="uid://r16fmbhnwjn7" path="res://Scripts/scoring_system.gd" id="1_fnqfa"]
+
+[node name="Score System" type="Node2D" unique_id=1757557765]
+script = ExtResource("1_fnqfa")
