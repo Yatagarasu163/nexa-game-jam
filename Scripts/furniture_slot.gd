@@ -8,7 +8,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func add_furniture(furniture: Node2D) -> void:
-    furniture.reparent(self, true)
-    furniture.global_position = global_position + (size / 2)
-    furniture.start_swing()
-    furniture.stop_swing()
+	furniture.reparent(self, true)
+	furniture.global_position = global_position + (size / 2)
+	furniture.start_swing()
+	furniture.stop_swing()
