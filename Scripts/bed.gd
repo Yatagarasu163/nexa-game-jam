@@ -127,7 +127,7 @@ func update_furniture_scale() -> void:
 			target_scale = Vector2.ONE
 	
 	if scale != target_scale:
-		scale = lerp(scale, target_scale, SMOOTHING_FACTOR)
+		scale = lerp(scale, target_scale, SMOOTHING_FACTOR * 2)
 
 func check_interaction(_delta: float) -> void:
 	if is_interactable: 
