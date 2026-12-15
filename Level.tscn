@@ -33,7 +33,7 @@ rendering_quadrant_size = 32
 physics_quadrant_size = 32
 
 [node name="Bed" parent="." unique_id=1107894232 node_paths=PackedStringArray("world", "drag_layer") instance=ExtResource("3_2nifc")]
-position = Vector2(591, 507)
+position = Vector2(230, 250)
 world = NodePath("../World")
 drag_layer = NodePath("../CanvasLayer/DragLayer")
 
@@ -43,7 +43,7 @@ world = NodePath("../World")
 drag_layer = NodePath("../CanvasLayer/DragLayer")
 
 [node name="Bed3" parent="." unique_id=240139053 node_paths=PackedStringArray("world", "drag_layer") instance=ExtResource("3_2nifc")]
-position = Vector2(299, 301)
+position = Vector2(100, 250)
 world = NodePath("../World")
 drag_layer = NodePath("../CanvasLayer/DragLayer")
 
