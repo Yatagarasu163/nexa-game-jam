@@ -12,8 +12,8 @@ var score_field: Dictionary = {}
 func _ready() -> void:
 	initialize_score_field()
 	generate_score_field()
-	for cell in score_field:
-		print(cell, ", ", score_field[cell])
+	# for cell in score_field:
+		# print(cell, ", ", score_field[cell])
 
 func initialize_score_field() -> void:
 	for cell in tilemap.get_used_cells(): 
