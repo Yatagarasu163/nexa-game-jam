@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bef3477kogsp6" path="res://Prefabs/score_position.tscn" id="1_bexhn"]
 [ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://icon.svg" id="2_t7iv1"]
+[ext_resource type="PackedScene" uid="uid://c3vm26ork37pe" path="res://Prefabs/Bed.tscn" id="3_2nifc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2nifc"]
 texture = ExtResource("2_t7iv1")
@@ -26,3 +27,6 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAARAAAAAAABAAAAAAAQAAAAAAAAAAA
 tile_set = SubResource("TileSet_jqmmp")
 rendering_quadrant_size = 32
 physics_quadrant_size = 32
+
+[node name="Bed" parent="." unique_id=1107894232 instance=ExtResource("3_2nifc")]
+position = Vector2(591, 507)

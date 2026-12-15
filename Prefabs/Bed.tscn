@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c3vm26ork37pe"]
+
+[ext_resource type="Script" uid="uid://bqdh5ru8ejbdr" path="res://Prefabs/bed.gd" id="1_5f365"]
+[ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://icon.svg" id="2_catgl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jqmmp"]
+size = Vector2(128, 128)
+
+[node name="Furniture" type="Node2D" unique_id=1107894232]
+script = ExtResource("1_5f365")
+SMOOTHING_FACTOR = 0.09
+swing_angle = 15.0
+swing_duration = 0.2
+
+[node name="Pivot" type="Node2D" parent="." unique_id=145021014]
+position = Vector2(0, -53)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=1943461543]
+position = Vector2(0, 53)
+texture = ExtResource("2_catgl")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=45296329]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1345548043]
+shape = SubResource("RectangleShape2D_jqmmp")
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
