@@ -10,7 +10,7 @@ size = Vector2(128, 128)
 script = ExtResource("1_5f365")
 SMOOTHING_FACTOR = 0.09
 swing_angle = 15.0
-swing_duration = 0.2
+swing_duration = 0.5
 
 [node name="Pivot" type="Node2D" parent="." unique_id=145021014]
 position = Vector2(0, -53)
@@ -19,10 +19,11 @@ position = Vector2(0, -53)
 position = Vector2(0, 53)
 texture = ExtResource("2_catgl")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=45296329]
+[node name="Area2D" type="Area2D" parent="Pivot" unique_id=45296329]
+position = Vector2(0, 53)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1345548043]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Area2D" unique_id=1345548043]
 shape = SubResource("RectangleShape2D_jqmmp")
 
-[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
-[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
+[connection signal="mouse_entered" from="Pivot/Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Pivot/Area2D" to="." method="_on_area_2d_mouse_exited"]

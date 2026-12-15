@@ -1,16 +1,14 @@
 extends Node2D
 
 @onready var pivot: Node2D = $Pivot
+@onready var sprite: Sprite2D = $Pivot/Sprite2D
 
 @export_group("ANIMATION PROPERTIES")
 @export var SMOOTHING_FACTOR: float = 0.1
 @export var rotation_sensitivity: float = 0.01
 @export var swing_angle: float = 12.0
 @export var swing_duration: float = 0.4
-#@export var swing_force: float = 20.0
-#@export var restoring_force: float = 25.0
-#@export var swing_damping: float = 2.0
-#@export var max_rotation: float = 15.0
+
 
 
 var is_interactable: bool = false
@@ -28,6 +26,8 @@ func _process(_delta: float) -> void:
 			if previous_position == Vector2.ZERO:
 				previous_position = global_position
 			start_swing()
+		if Input.is_action_just_pressed("Rotate"):
+			sprite.rotation_degrees += 90
 	if Input.is_action_just_released("Click"):
 		if global_position != previous_position:
 			global_position = lerp(global_position , get_global_mouse_position(), SMOOTHING_FACTOR)
@@ -42,7 +42,6 @@ func _process(_delta: float) -> void:
 		var target_rotation = -drag_direction.x * rotation_sensitivity
 		target_rotation = clamp(target_rotation, deg_to_rad(-15), deg_to_rad(15))
 		global_position = lerp(global_position, get_global_mouse_position(), SMOOTHING_FACTOR)
-		#rotate_painting(target_rotation)
 		previous_position = get_global_mouse_position()
 		
 
