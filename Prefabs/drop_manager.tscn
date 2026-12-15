@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ex5ho31wyayi"]
+
+[ext_resource type="Script" uid="uid://tngf13osjvqw" path="res://drop_manager.gd" id="1_hv15q"]
+[ext_resource type="PackedScene" uid="uid://78hwqhn4odk6" path="res://Prefabs/drag_item.tscn" id="2_6k8jo"]
+
+[node name="Drop Manager" type="Control" unique_id=450633748]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hv15q")
+
+[node name="Drag Item" parent="." unique_id=1234160711 node_paths=PackedStringArray("_drop_manager") instance=ExtResource("2_6k8jo")]
+layout_mode = 0
+_drop_manager = NodePath("..")
+
+[node name="Drag Item2" parent="." unique_id=214186999 node_paths=PackedStringArray("_drop_manager") instance=ExtResource("2_6k8jo")]
+layout_mode = 0
+_drop_manager = NodePath("..")
+
+[node name="Drag Item3" parent="." unique_id=1514432826 node_paths=PackedStringArray("_drop_manager") instance=ExtResource("2_6k8jo")]
+layout_mode = 0
+offset_left = 100.0
+offset_right = 200.0
+offset_bottom = 100.0
+_drop_manager = NodePath("..")

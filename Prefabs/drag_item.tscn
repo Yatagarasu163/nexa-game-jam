@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://78hwqhn4odk6"]
+
+[ext_resource type="Script" uid="uid://c1exgdxysbhlq" path="res://drag_item.gd" id="1_kiksy"]
+[ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://icon.svg" id="2_thlvi"]
+
+[node name="Drag Item" type="Button" unique_id=1234160711]
+custom_minimum_size = Vector2(100, 100)
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_kiksy")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=184353529]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_thlvi")
+expand_mode = 1
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="button_up" from="." to="." method="_on_button_up"]
