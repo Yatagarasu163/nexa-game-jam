@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://78hwqhn4odk6"]
 
-[ext_resource type="Script" uid="uid://c1exgdxysbhlq" path="res://drag_item.gd" id="1_kiksy"]
+[ext_resource type="Script" uid="uid://c1exgdxysbhlq" path="res://Scripts/drag_item.gd" id="1_kiksy"]
 [ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://icon.svg" id="2_thlvi"]
 
 [node name="Drag Item" type="Button" unique_id=1234160711]

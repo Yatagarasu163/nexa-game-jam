@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ex5ho31wyayi"]
 
-[ext_resource type="Script" uid="uid://tngf13osjvqw" path="res://drop_manager.gd" id="1_hv15q"]
+[ext_resource type="Script" uid="uid://tngf13osjvqw" path="res://Scripts/drop_manager.gd" id="1_hv15q"]
 [ext_resource type="PackedScene" uid="uid://78hwqhn4odk6" path="res://Prefabs/drag_item.tscn" id="2_6k8jo"]
 
 [node name="Drop Manager" type="Control" unique_id=450633748]

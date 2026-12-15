@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bef3477kogsp6" path="res://Prefabs/score_position.tscn" id="1_bexhn"]
 [ext_resource type="PackedScene" uid="uid://1o6dat12jyeb" path="res://Prefabs/Furniture Bar.tscn" id="1_wkftn"]
 [ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://icon.svg" id="2_t7iv1"]
-[ext_resource type="Script" uid="uid://deedyrvsfqvop" path="res://starter_node.gd" id="4_wkftn"]
+[ext_resource type="Script" uid="uid://deedyrvsfqvop" path="res://Scripts/starter_node.gd" id="4_wkftn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2nifc"]
 texture = ExtResource("2_t7iv1")
