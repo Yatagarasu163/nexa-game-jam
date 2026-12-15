@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://1o6dat12jyeb"]
+
+[node name="FurnitureBar" type="Control" unique_id=1744388591]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1081391920]
+follow_viewport_enabled = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=461168492]
+offset_left = -1.0
+offset_top = 527.0
+offset_right = 1159.0
+offset_bottom = 646.0
+color = Color(0.47058824, 0.83137256, 0.7882353, 0.34117648)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c3vm26ork37pe"]
 
-[ext_resource type="Script" uid="uid://bqdh5ru8ejbdr" path="res://Prefabs/bed.gd" id="1_5f365"]
+[ext_resource type="Script" uid="uid://bqdh5ru8ejbdr" path="res://Scripts/bed.gd" id="1_5f365"]
 [ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://icon.svg" id="2_catgl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jqmmp"]
