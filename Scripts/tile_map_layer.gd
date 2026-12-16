@@ -1,6 +1,9 @@
 extends TileMapLayer
 class_name RoomTileControl
 
+enum TileState {
+	Floor, Wall, Void
+}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,5 +14,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func CheckWall(coords: Vector2i) -> bool:
-	return get_cell_tile_data(coords).get_custom_data("IsWall")
+func CheckWall(coords: Vector2i) -> TileState:
+	if get_cell_source_id(coords) == -1:
+		return TileState.Void
+	if get_cell_tile_data(coords).get_custom_data("IsWall"):
+		return TileState.Wall
+	else:
+		return TileState.Floor

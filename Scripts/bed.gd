@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var pivot: Node2D = $Pivot
 @onready var sprite: Sprite2D = $Pivot/Sprite2D
+@export var TileType: RoomTileControl.TileState
 
 @export_group("DRAGGING")
 @export var world: Node2D 
@@ -144,7 +145,10 @@ func check_interaction(_delta: float) -> void:
 		is_picked_up = false
 		previous_position = Vector2.ZERO
 		stop_swing()
-		if GameManager.is_in_inventory_area or GameManager.touching_furniture > 1: 
+		var target_position = round(global_position / GameManager.item_size)
+		if GameManager.is_in_inventory_area \
+		or GameManager.touching_furniture > 1 \
+		or GameManager.tileControl.CheckWall(target_position) != TileType: 
 			current_state = FurnitureState.IN_INVENTORY
 			GameManager.inventory.slot_furniture(self)
 		else:
