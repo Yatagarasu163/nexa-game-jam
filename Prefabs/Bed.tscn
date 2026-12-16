@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c3vm26ork37pe"]
 
 [ext_resource type="Script" uid="uid://bqdh5ru8ejbdr" path="res://Scripts/bed.gd" id="1_5f365"]
-[ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://icon.svg" id="2_catgl"]
+[ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://Visuals/icon.svg" id="2_catgl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jqmmp"]
 size = Vector2(128, 128)
@@ -13,6 +13,7 @@ size = Vector2(50, 20)
 
 [node name="Furniture" type="Node2D" unique_id=1107894232 groups=["Furniture"]]
 script = ExtResource("1_5f365")
+isWall = true
 SMOOTHING_FACTOR = 0.09
 swing_angle = 15.0
 swing_duration = 0.5

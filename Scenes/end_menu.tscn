@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dsrefa4bbmhdl"]
 
 [ext_resource type="Script" uid="uid://l8ng6om5m33m" path="res://Scripts/end_menu.gd" id="1_rrpri"]
-[ext_resource type="FontFile" uid="uid://hexk0uioiq4e" path="res://Silkscreen-Regular.ttf" id="2_e214x"]
-[ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://icon.svg" id="3_tx7ng"]
+[ext_resource type="FontFile" uid="uid://hexk0uioiq4e" path="res://Visuals/Silkscreen-Regular.ttf" id="2_e214x"]
+[ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://Visuals/icon.svg" id="3_tx7ng"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_77tpm"]
 font = ExtResource("2_e214x")

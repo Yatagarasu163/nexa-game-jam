@@ -6,6 +6,8 @@ extends Node2D
 @onready var head_raycast: ShapeCast2D = $"Pivot/Sprite2D/Start of Furniture"
 @onready var end_raycast: ShapeCast2D = $"Pivot/Sprite2D/End of Furniture"
 
+@export var isWall: bool = false
+
 @export_group("DRAGGING")
 @export var world: Node2D 
 @export var drag_layer: Node2D
@@ -150,13 +152,16 @@ func check_interaction(_delta: float) -> void:
 		is_picked_up = false
 		previous_position = Vector2.ZERO
 		stop_swing()
-		if GameManager.is_in_inventory_area or GameManager.touching_furniture > 1: 
+		var target_position = round(global_position / GameManager.item_size)
+		if GameManager.is_in_inventory_area \
+		or GameManager.touching_furniture > 1 \
+		or GameManager.tileControl.CheckWall(target_position) != isWall: 
 			current_state = FurnitureState.IN_INVENTORY
 			GameManager.inventory.slot_furniture(self)
 		else:
+			target_position *= GameManager.item_size
 			current_state = FurnitureState.IN_WORLD
 			position_tween = create_tween()
-			var target_position = round(global_position / GameManager.item_size) * GameManager.item_size
 			position_tween.tween_property(
 				self,
 				"position",
