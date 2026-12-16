@@ -10,7 +10,6 @@ var reparented: bool = false
 var is_moving_item: bool = false
 var target_position: Vector2
 
-
 func _ready() -> void:
 	custom_minimum_size = furniture_size
 	mouse_filter = Control.MOUSE_FILTER_IGNORE

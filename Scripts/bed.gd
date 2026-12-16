@@ -21,6 +21,7 @@ extends Node2D
 
 var is_interactable: bool = false
 var is_picked_up: bool = false
+var is_in_world: bool = false
 var previous_position: Vector2 = Vector2.ZERO
 var rotation_tween: Tween
 var position_tween: Tween
@@ -151,15 +152,25 @@ func check_interaction(_delta: float) -> void:
 		previous_position = Vector2.ZERO
 		stop_swing()
 		var target_position = round(get_global_mouse_position() / GameManager.item_size)
+		
+		# in inventory space
 		if GameManager.is_in_inventory_area \
+		# is touching other furniture
 		or GameManager.touching_furniture > 1 \
+		# checks tilemap for wall
 		or GameManager.tileControl.CheckWall(target_position) != TileType: 
+			# IF TRUE
+			if is_in_world:
+				GameManager.inventory_count += 1
+				is_in_world = false
 			current_state = GameManager.FurnitureState.IN_INVENTORY
-			GameManager.inventory_count += 1
 			GameManager.inventory.slot_furniture(self)
 		else:
+			# IF FALSE
+			if not is_in_world:
+				GameManager.inventory_count -= 1
+				is_in_world = true
 			current_state = GameManager.FurnitureState.IN_WORLD
-			GameManager.inventory_count -= 1
 			GameManager.camera.shake_camera()
 			position_tween = create_tween()
 			target_position *= GameManager.item_size

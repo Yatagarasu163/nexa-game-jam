@@ -18,6 +18,7 @@ enum FurnitureState {
 	DRAGGING,
 	IN_WORLD
 }
+# checks for how many items are currently in the inventory (lagging narish)
 var inventory_count: int = 0
 
 var is_door_checking: bool = false
