@@ -2,6 +2,8 @@ extends Node2D
 
 @onready var pivot: Node2D = $Pivot
 @onready var sprite: Sprite2D = $Pivot/Sprite2D
+@onready var particles:= $GPUParticles2D
+
 @export var TileType: RoomTileControl.TileState
 
 @export_group("DRAGGING")
@@ -153,6 +155,7 @@ func check_interaction(_delta: float) -> void:
 			GameManager.inventory.slot_furniture(self)
 		else:
 			GameManager.camera.shake_camera()
+			particles.restart()
 			current_state = FurnitureState.IN_WORLD
 			position_tween = create_tween()
 			target_position *= GameManager.item_size
