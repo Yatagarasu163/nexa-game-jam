@@ -13,15 +13,28 @@ var loaded_furnitures: Array = []
 enum FurnitureType {
 	BED
 }
+enum FurnitureState {
+	IN_INVENTORY,
+	DRAGGING,
+	IN_WORLD
+}
+
+var is_door_checking: bool = false
 
 # Checking for furniture overlap
 var touching_furniture: int = 0
+
+# Checking door
+var doors: Array[Node2D] = []
 
 # Universal lerp smoothing factor
 var SMOOTHING_FACTOR: float = 0.1
 
 # Camera
 var camera: Camera2D
+
+func _ready() -> void:
+	doors.clear()
 
 # Initialize furnitures once inventory has loaded everything
 func initialize() -> void:
@@ -31,3 +44,9 @@ func initialize() -> void:
 		spawned_item.global_position = inventory.inventory.global_position + (Vector2.RIGHT * 10000)
 		loaded_furnitures.append(spawned_item)
 	inventory.initialize_slots(loaded_furnitures.size())
+
+
+func _process(_delta: float) -> void:
+	if Input.is_key_pressed(KEY_SPACE):
+		for door in doors:
+			door.check_door()

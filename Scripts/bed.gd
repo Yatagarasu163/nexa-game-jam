@@ -2,7 +2,11 @@ extends Node2D
 
 @onready var pivot: Node2D = $Pivot
 @onready var sprite: Sprite2D = $Pivot/Sprite2D
+
 @export var TileType: RoomTileControl.TileState
+
+@export_group("FURNITURE TYPE")
+@export var furniture_type: GameManager.FurnitureType = GameManager.FurnitureType.BED
 
 @export_group("DRAGGING")
 @export var world: Node2D 
@@ -14,13 +18,14 @@ extends Node2D
 @export var swing_angle: float = 12.0
 @export var swing_duration: float = 0.4
 
+
 var is_interactable: bool = false
 var is_picked_up: bool = false
 var previous_position: Vector2 = Vector2.ZERO
 var rotation_tween: Tween
 var position_tween: Tween
 var swing_tween: Tween
-var current_state: FurnitureState = FurnitureState.IN_INVENTORY
+var current_state: GameManager.FurnitureState = GameManager.FurnitureState.IN_INVENTORY
 var original_parent: Node
 
 
@@ -149,11 +154,12 @@ func check_interaction(_delta: float) -> void:
 		if GameManager.is_in_inventory_area \
 		or GameManager.touching_furniture > 1 \
 		or GameManager.tileControl.CheckWall(target_position) != TileType: 
-			current_state = FurnitureState.IN_INVENTORY
+			current_state = GameManager.FurnitureState.IN_INVENTORY
 			GameManager.inventory.slot_furniture(self)
 		else:
+			current_state = GameManager.FurnitureState.IN_WORLD
+			print("I should be in world rn: ", current_state)
 			GameManager.camera.shake_camera()
-			current_state = FurnitureState.IN_WORLD
 			position_tween = create_tween()
 			target_position *= GameManager.item_size
 			position_tween.tween_property(
@@ -163,6 +169,7 @@ func check_interaction(_delta: float) -> void:
 				global_position.distance_to(target_position)/1000
 			)
 			reparent(world)
+			original_parent = world
 
 	if is_picked_up:
 		# Lerps the furniture to the player's mouse
@@ -172,6 +179,6 @@ func check_interaction(_delta: float) -> void:
 		global_position += target_position - pivot.global_position
 
 		previous_position = mouse_position
-		current_state = FurnitureState.DRAGGING
+		current_state = GameManager.FurnitureState.DRAGGING
 
 	update_furniture_scale()

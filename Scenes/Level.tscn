@@ -70,3 +70,4 @@ script = ExtResource("5_xylue")
 shake_strength = 3.0
 
 [node name="Door" parent="." unique_id=712879527 instance=ExtResource("6_tj5wv")]
+position = Vector2(100, 98)

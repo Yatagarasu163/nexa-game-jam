@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://br6pe71oegrb"]
 
-[ext_resource type="Script" uid="uid://bm86en5dkyywc" path="res://Scripts/uninteractable_furniture.gd" id="1_3kr4k"]
-[ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://icon.svg" id="2_enifj"]
+[ext_resource type="Script" uid="uid://bgqpxso2lc8hq" path="res://Scripts/door.gd" id="1_3kr4k"]
+[ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://Visuals/icon.svg" id="2_enifj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_11oyi"]
 size = Vector2(64, 64)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dnkp"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cq8fe"]
 
 [node name="Door" type="Node2D" unique_id=712879527]
 script = ExtResource("1_3kr4k")
@@ -23,9 +23,11 @@ texture = ExtResource("2_enifj")
 position = Vector2(32, 32)
 shape = SubResource("RectangleShape2D_11oyi")
 
-[node name="ShapeCast" type="ShapeCast2D" parent="." unique_id=1849670309]
-position = Vector2(62, 21)
-shape = SubResource("RectangleShape2D_7dnkp")
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=984777466]
+position = Vector2(29, 27)
+shape = SubResource("RectangleShape2D_cq8fe")
+collide_with_areas = true
+collide_with_bodies = false
 
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
