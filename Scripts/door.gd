@@ -15,13 +15,14 @@ func _ready() -> void:
 
 func check_door() -> bool:
 	shape_cast.visible = true
+	
+	# set shape cast position to my position
 	shape_cast.position = position
-
+	
 	shape_cast.shape.size.x = collider_shape.size.x
 	shape_cast.shape.size.y = 1000
-
+	
 	var bed_detected: bool = false
-
 	for direction in directions:
 		var collision_count: int = 0
 		shape_cast.target_position = global_position + (collider_shape.size / 2) + (direction * 10000)
@@ -29,14 +30,11 @@ func check_door() -> bool:
 		for i in range(collision_count):
 			var collider = shape_cast.get_collider(i)
 			var furniture = collider
-
 			while furniture != null:
 				if furniture.is_in_group("Furniture"):
 					print("Found the parent node: ", furniture.name)
 					break
-
 				furniture = furniture.get_parent()
-
 			if furniture != null:
 				if furniture.furniture_type == GameManager.FurnitureType.BED:
 					bed_detected = true
