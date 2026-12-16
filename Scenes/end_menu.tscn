@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://dsrefa4bbmhdl"]
+
+[ext_resource type="Script" uid="uid://l8ng6om5m33m" path="res://Scripts/end_menu.gd" id="1_rrpri"]
+[ext_resource type="FontFile" uid="uid://hexk0uioiq4e" path="res://Silkscreen-Regular.ttf" id="2_e214x"]
+[ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://icon.svg" id="3_tx7ng"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_77tpm"]
+font = ExtResource("2_e214x")
+font_size = 128
+
+[sub_resource type="LabelSettings" id="LabelSettings_fjfhw"]
+font = ExtResource("2_e214x")
+font_size = 63
+
+[node name="End Screen" type="Node2D" unique_id=7500895]
+script = ExtResource("1_rrpri")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1853172922]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1111267653]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=503790955]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -384.0
+offset_top = -224.0
+offset_right = 384.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Feng Shui"
+label_settings = SubResource("LabelSettings_77tpm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Start Button" type="Button" parent="CanvasLayer/Control" unique_id=1690378224]
+custom_minimum_size = Vector2(350, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -4.0
+offset_right = 175.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Start Button" unique_id=1821977637]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_tx7ng")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Start Button" unique_id=1807570186]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Start"
+label_settings = SubResource("LabelSettings_fjfhw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quit Button" type="Button" parent="CanvasLayer/Control" unique_id=1666428230]
+custom_minimum_size = Vector2(350, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = 116.0
+offset_right = 175.0
+offset_bottom = 216.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Quit Button" unique_id=840278743]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_tx7ng")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Quit Button" unique_id=1544117977]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Quit"
+label_settings = SubResource("LabelSettings_fjfhw")
+horizontal_alignment = 1
+vertical_alignment = 1
