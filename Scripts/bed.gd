@@ -158,19 +158,18 @@ func check_interaction(_delta: float) -> void:
 		if GameManager.is_in_inventory_area \
 		# is touching other furniture
 		or GameManager.touching_furniture > 1 \
-		# checks tilemap for wall
+		# checks tilemap to match tile type
 		or GameManager.tileControl.CheckWall(target_position) != TileType: 
-			# IF TRUE
 			if is_in_world:
 				GameManager.inventory_count += 1
 				is_in_world = false
+			
 			if GameManager.inventory != null:
 				current_state = GameManager.FurnitureState.IN_INVENTORY
 				GameManager.inventory.slot_furniture(self)
 			else:
 				place_at(previous_placed_position)
 		else:
-			# IF FALSE
 			if not is_in_world:
 				GameManager.inventory_count -= 1
 				is_in_world = true
@@ -178,15 +177,12 @@ func check_interaction(_delta: float) -> void:
 			place_at(target_position)
 			
 	if is_picked_up:
+		current_state = GameManager.FurnitureState.DRAGGING
 		# Lerps the furniture to the player's mouse
 		var mouse_position = get_global_mouse_position()
 		var target_position = lerp(pivot.global_position, mouse_position, SMOOTHING_FACTOR)
-
 		global_position += target_position - pivot.global_position
-
 		previous_position = mouse_position
-		current_state = GameManager.FurnitureState.DRAGGING
-
 	update_furniture_scale()
 
 func place_at(target_position: Vector2):

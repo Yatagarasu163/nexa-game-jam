@@ -41,7 +41,6 @@ sources/1 = SubResource("TileSetAtlasSource_esopp")
 z_index = 1
 
 [node name="Score System" parent="." unique_id=1757557765 node_paths=PackedStringArray("tilemap") instance=ExtResource("1_bexhn")]
-visible = false
 position = Vector2(2, 0)
 tilemap = NodePath("../TileMapLayer")
 
