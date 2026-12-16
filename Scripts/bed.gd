@@ -155,10 +155,11 @@ func check_interaction(_delta: float) -> void:
 		or GameManager.touching_furniture > 1 \
 		or GameManager.tileControl.CheckWall(target_position) != TileType: 
 			current_state = GameManager.FurnitureState.IN_INVENTORY
+			GameManager.inventory_count += 1
 			GameManager.inventory.slot_furniture(self)
 		else:
 			current_state = GameManager.FurnitureState.IN_WORLD
-			print("I should be in world rn: ", current_state)
+			GameManager.inventory_count -= 1
 			GameManager.camera.shake_camera()
 			position_tween = create_tween()
 			target_position *= GameManager.item_size

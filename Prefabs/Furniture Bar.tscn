@@ -53,5 +53,14 @@ layout_mode = 2
 [node name="Control5" parent="CanvasLayer/Inventory" unique_id=728354767 instance=ExtResource("2_gijap")]
 layout_mode = 2
 
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=1102406377]
+top_level = true
+offset_left = 903.0
+offset_top = 488.0
+offset_right = 1090.0
+offset_bottom = 564.0
+pivot_offset = Vector2(0, 39)
+text = "Submit"
+
 [connection signal="mouse_entered" from="CanvasLayer/ColorRect" to="." method="_on_mouse_enter"]
 [connection signal="mouse_exited" from="CanvasLayer/ColorRect" to="." method="_on_mouse_exit"]

@@ -18,6 +18,7 @@ enum FurnitureState {
 	DRAGGING,
 	IN_WORLD
 }
+var inventory_count: int = 0
 
 var is_door_checking: bool = false
 
@@ -43,6 +44,7 @@ func initialize() -> void:
 		inventory.add_child.call_deferred(spawned_item)
 		spawned_item.global_position = inventory.inventory.global_position + (Vector2.RIGHT * 10000)
 		loaded_furnitures.append(spawned_item)
+	inventory_count = loaded_furnitures.size()
 	inventory.initialize_slots(loaded_furnitures.size())
 
 
