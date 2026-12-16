@@ -155,7 +155,7 @@ func check_interaction(_delta: float) -> void:
 			GameManager.camera.shake_camera()
 			current_state = FurnitureState.IN_WORLD
 			position_tween = create_tween()
-			var target_position = round(global_position / GameManager.item_size) * GameManager.item_size
+			target_position *= GameManager.item_size
 			position_tween.tween_property(
 				self,
 				"position",
