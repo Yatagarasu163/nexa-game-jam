@@ -39,9 +39,12 @@ func _process(_delta: float) -> void:
 			assigned_item.original_parent = self
 
 
-func add_furniture(furniture: Node2D) -> void:
-	furniture.rotate_tween(true)
-	assigned_item = furniture
-	target_position = global_position + (size / 2)
-	furniture.start_swing()
-	is_moving_item = true
+func add_furniture(furniture: Node2D) -> bool:
+	if assigned_item == null:
+		furniture.rotate_tween(true)
+		assigned_item = furniture
+		target_position = global_position + (size / 2)
+		furniture.start_swing()
+		is_moving_item = true
+		return true
+	return false

@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://1o6dat12jyeb" path="res://Prefabs/Furniture Bar.tscn" id="1_wkftn"]
 [ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://icon.svg" id="2_t7iv1"]
 [ext_resource type="Script" uid="uid://deedyrvsfqvop" path="res://Scripts/starter_node.gd" id="4_wkftn"]
+[ext_resource type="Script" uid="uid://cjle3vy1gjbn0" path="res://Scripts/camera.gd" id="5_xylue"]
+[ext_resource type="PackedScene" uid="uid://br6pe71oegrb" path="res://Prefabs/Door.tscn" id="6_tj5wv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2nifc"]
 texture = ExtResource("2_t7iv1")
@@ -42,3 +44,10 @@ physics_quadrant_size = 32
 [node name="Starter Node" type="Node2D" parent="." unique_id=1465509110]
 script = ExtResource("4_wkftn")
 start_items = Array[int]([0, 0, 0, 0, 0])
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1796439916]
+anchor_mode = 0
+script = ExtResource("5_xylue")
+shake_strength = 3.0
+
+[node name="Door" parent="." unique_id=712879527 instance=ExtResource("6_tj5wv")]

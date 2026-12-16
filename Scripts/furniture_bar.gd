@@ -31,9 +31,11 @@ func slot_furniture(furniture: Node2D) -> void:
 		if has_item:
 			continue
 		else:
-			slot.add_furniture(furniture)
-			break
-		
+			if slot.add_furniture(furniture):
+				break
+			else:
+				continue
+
 func initialize_slots(slot_count: int):
 	for child in inventory.get_children():
 		child.queue_free()

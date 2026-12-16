@@ -6,16 +6,11 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jqmmp"]
 size = Vector2(128, 128)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_11oyi"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dnkp"]
-size = Vector2(50, 20)
-
 [node name="Furniture" type="Node2D" unique_id=1107894232 groups=["Furniture"]]
 script = ExtResource("1_5f365")
 SMOOTHING_FACTOR = 0.09
 swing_angle = 15.0
-swing_duration = 0.5
+swing_duration = 0.2
 
 [node name="Pivot" type="Node2D" parent="." unique_id=145021014]
 position = Vector2(0, -53)
@@ -29,15 +24,6 @@ texture = ExtResource("2_catgl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Sprite2D/Area2D" unique_id=1345548043]
 shape = SubResource("RectangleShape2D_jqmmp")
-
-[node name="Start of Furniture" type="ShapeCast2D" parent="Pivot/Sprite2D" unique_id=350324550]
-position = Vector2(0, -54)
-rotation = 3.1415927
-shape = SubResource("RectangleShape2D_11oyi")
-
-[node name="End of Furniture" type="ShapeCast2D" parent="Pivot/Sprite2D" unique_id=615496646]
-position = Vector2(0, 52)
-shape = SubResource("RectangleShape2D_7dnkp")
 
 [connection signal="area_entered" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_area_exited"]

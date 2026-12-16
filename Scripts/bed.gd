@@ -2,9 +2,6 @@ extends Node2D
 
 @onready var pivot: Node2D = $Pivot
 @onready var sprite: Sprite2D = $Pivot/Sprite2D
-@onready var shape: Shape2D = $Pivot/Sprite2D/Area2D/CollisionShape2D.shape
-@onready var head_raycast: ShapeCast2D = $"Pivot/Sprite2D/Start of Furniture"
-@onready var end_raycast: ShapeCast2D = $"Pivot/Sprite2D/End of Furniture"
 
 @export_group("DRAGGING")
 @export var world: Node2D 
@@ -35,24 +32,18 @@ enum FurnitureState {
 func _ready() -> void:
 	world = get_tree().current_scene.find_child("World")
 	drag_layer = get_tree().current_scene.find_child("DragLayer")
-	head_raycast.shape.size.x = shape.size.x
-	end_raycast.shape.size.x = shape.size.x
-	head_raycast.shape.size.y = 1000
-	end_raycast.shape.size.y = 1000
-	head_raycast.visible = false
-	end_raycast.visible = false
 
 
 func _process(_delta: float) -> void:
 	check_interaction(_delta)
 
 func _on_area_2d_mouse_entered() -> void:
-	is_interactable = true
 	GameManager.touching_furniture += 1
+	is_interactable = true
 
 func _on_area_2d_mouse_exited() -> void:
-	is_interactable = false
 	GameManager.touching_furniture -= 1
+	is_interactable = false
 
 func rotate_painting(target_rotation: float) -> void:
 	if swing_tween: 
@@ -136,6 +127,9 @@ func check_interaction(_delta: float) -> void:
 				position_tween.kill()
 			is_picked_up = true
 			var previous_global_position = global_position
+			if get_parent().get_parent() == GameManager.inventory.inventory:
+				original_parent = get_parent()
+				original_parent.assigned_item = null
 			reparent(drag_layer)
 			global_position = previous_global_position
 			# Does the schwing
@@ -154,6 +148,7 @@ func check_interaction(_delta: float) -> void:
 			current_state = FurnitureState.IN_INVENTORY
 			GameManager.inventory.slot_furniture(self)
 		else:
+			GameManager.camera.shake_camera()
 			current_state = FurnitureState.IN_WORLD
 			position_tween = create_tween()
 			var target_position = round(global_position / GameManager.item_size) * GameManager.item_size
@@ -167,33 +162,12 @@ func check_interaction(_delta: float) -> void:
 
 	if is_picked_up:
 		# Lerps the furniture to the player's mouse
-		global_position = lerp(global_position, get_global_mouse_position(), SMOOTHING_FACTOR)
-		previous_position = get_global_mouse_position()
+		var mouse_position = get_global_mouse_position()
+		var target_position = lerp(pivot.global_position, mouse_position, SMOOTHING_FACTOR)
+
+		global_position += target_position - pivot.global_position
+
+		previous_position = mouse_position
 		current_state = FurnitureState.DRAGGING
-	
+
 	update_furniture_scale()
-
-func check_door() -> bool:
-	var hit_door: bool = false
-
-	head_raycast.visible = true
-	end_raycast.visible = true
-
-	if head_raycast.is_colliding():
-		for i in range(head_raycast.get_collision_count()):
-			var collider = head_raycast.get_collider(i)
-			
-			if collider.is_in_group("Door"):
-				hit_door = true
-	
-	if end_raycast.is_colliding(): 
-		for i in range(end_raycast.get_collision_count()):
-			var collider = end_raycast.get_collider(i)
-
-			if collider.is_in_group("Door"):
-				hit_door = true
-
-	head_raycast.visible = false
-	end_raycast.visible = false
-	return hit_door
- 
