@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://hexk0uioiq4e"
-path="res://.godot/imported/Silkscreen-Regular.ttf-7d4ce4c524cbef72da6c7df94febda6d.fontdata"
+path="res://.godot/imported/Silkscreen-Regular.ttf-9aa670e516f5a08d3555dc93bdd5756d.fontdata"
 
 [deps]
 
-source_file="res://Silkscreen-Regular.ttf"
-dest_files=["res://.godot/imported/Silkscreen-Regular.ttf-7d4ce4c524cbef72da6c7df94febda6d.fontdata"]
+source_file="res://Visuals/Silkscreen-Regular.ttf"
+dest_files=["res://.godot/imported/Silkscreen-Regular.ttf-9aa670e516f5a08d3555dc93bdd5756d.fontdata"]
 
 [params]
 

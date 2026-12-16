@@ -4,8 +4,7 @@ extends Node
 var is_in_inventory_area: bool = false
 var item_size: int = 128
 var inventory: Control
-
-# Initialize furnitures
+var tileControl: RoomTileControl
 var start_items: Array = [FurnitureType.BED, FurnitureType.BED, FurnitureType.BED]
 var furniture_prefabs = [
 	preload("res://Prefabs/Bed.tscn")
