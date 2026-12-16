@@ -145,7 +145,7 @@ func check_interaction(_delta: float) -> void:
 		is_picked_up = false
 		previous_position = Vector2.ZERO
 		stop_swing()
-		var target_position = round(global_position / GameManager.item_size)
+		var target_position = round(get_global_mouse_position() / GameManager.item_size)
 		if GameManager.is_in_inventory_area \
 		or GameManager.touching_furniture > 1 \
 		or GameManager.tileControl.CheckWall(target_position) != TileType: 
