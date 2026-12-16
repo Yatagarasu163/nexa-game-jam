@@ -23,6 +23,7 @@ var is_interactable: bool = false
 var is_picked_up: bool = false
 var is_in_world: bool = false
 var previous_position: Vector2 = Vector2.ZERO
+var previous_placed_position: Vector2
 var rotation_tween: Tween
 var position_tween: Tween
 var swing_tween: Tween
@@ -134,7 +135,7 @@ func check_interaction(_delta: float) -> void:
 				position_tween.kill()
 			is_picked_up = true
 			var previous_global_position = global_position
-			if get_parent().get_parent() == GameManager.inventory.inventory:
+			if GameManager.inventory != null and get_parent().get_parent() == GameManager.inventory.inventory:
 				original_parent = get_parent()
 				original_parent.assigned_item = null
 			reparent(drag_layer)
@@ -163,26 +164,19 @@ func check_interaction(_delta: float) -> void:
 			if is_in_world:
 				GameManager.inventory_count += 1
 				is_in_world = false
-			current_state = GameManager.FurnitureState.IN_INVENTORY
-			GameManager.inventory.slot_furniture(self)
+			if GameManager.inventory != null:
+				current_state = GameManager.FurnitureState.IN_INVENTORY
+				GameManager.inventory.slot_furniture(self)
+			else:
+				place_at(previous_placed_position)
 		else:
 			# IF FALSE
 			if not is_in_world:
 				GameManager.inventory_count -= 1
 				is_in_world = true
-			current_state = GameManager.FurnitureState.IN_WORLD
-			GameManager.camera.shake_camera()
-			position_tween = create_tween()
 			target_position *= GameManager.item_size
-			position_tween.tween_property(
-				self,
-				"position",
-				target_position,
-				global_position.distance_to(target_position)/1000
-			)
-			reparent(world)
-			original_parent = world
-
+			place_at(target_position)
+			
 	if is_picked_up:
 		# Lerps the furniture to the player's mouse
 		var mouse_position = get_global_mouse_position()
@@ -194,3 +188,17 @@ func check_interaction(_delta: float) -> void:
 		current_state = GameManager.FurnitureState.DRAGGING
 
 	update_furniture_scale()
+
+func place_at(target_position: Vector2):
+	current_state = GameManager.FurnitureState.IN_WORLD
+	GameManager.camera.shake_camera()
+	position_tween = create_tween()
+	position_tween.tween_property(
+		self,
+		"position",
+		target_position,
+		0.1
+	)
+	reparent(world)
+	previous_placed_position = target_position
+	original_parent = world

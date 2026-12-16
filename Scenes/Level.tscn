@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://cjle3vy1gjbn0" path="res://Scripts/camera.gd" id="5_xylue"]
 [ext_resource type="PackedScene" uid="uid://br6pe71oegrb" path="res://Prefabs/Door.tscn" id="6_tj5wv"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2nifc"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_133si"]
 texture = ExtResource("2_t7iv1")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
@@ -17,7 +17,7 @@ texture_region_size = Vector2i(64, 64)
 0:1/0 = 0
 1:1/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5rrr5"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_esopp"]
 texture = ExtResource("4_ienac")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -32,8 +32,8 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 custom_data_layer_0/name = "IsWall"
 custom_data_layer_0/type = 1
-sources/0 = SubResource("TileSetAtlasSource_2nifc")
-sources/1 = SubResource("TileSetAtlasSource_5rrr5")
+sources/0 = SubResource("TileSetAtlasSource_133si")
+sources/1 = SubResource("TileSetAtlasSource_esopp")
 
 [node name="Level" type="Node2D" unique_id=1655269256]
 

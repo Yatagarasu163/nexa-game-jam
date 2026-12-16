@@ -1,8 +1,38 @@
-[gd_scene format=3 uid="uid://bcqu0flmc03n5"]
+[gd_scene format=4 uid="uid://bcqu0flmc03n5"]
 
 [ext_resource type="Script" uid="uid://t1kw1rciqu3" path="res://Scripts/main_menu.gd" id="1_1ehe0"]
 [ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://Visuals/icon.svg" id="1_28flt"]
 [ext_resource type="FontFile" uid="uid://hexk0uioiq4e" path="res://Visuals/Silkscreen-Regular.ttf" id="2_ce3w2"]
+[ext_resource type="Texture2D" uid="uid://ciwh2nv3jnpec" path="res://Visuals/Test.png" id="4_opfnp"]
+[ext_resource type="Script" uid="uid://b5ms1645lr16v" path="res://Scripts/tile_map_layer.gd" id="5_cp0ys"]
+[ext_resource type="PackedScene" uid="uid://c3vm26ork37pe" path="res://Prefabs/Bed.tscn" id="6_yhxw7"]
+[ext_resource type="Script" uid="uid://cjle3vy1gjbn0" path="res://Scripts/camera.gd" id="7_cp0ys"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_trj04"]
+texture = ExtResource("1_28flt")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_16hvj"]
+texture = ExtResource("4_opfnp")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:1/0 = 0
+0:1/0/custom_data_0 = true
+0:2/0 = 0
+0:2/0/custom_data_0 = true
+0:3/0 = 0
+0:3/0/custom_data_0 = true
+
+[sub_resource type="TileSet" id="TileSet_vr1f0"]
+tile_size = Vector2i(32, 32)
+custom_data_layer_0/name = "IsWall"
+custom_data_layer_0/type = 1
+sources/0 = SubResource("TileSetAtlasSource_trj04")
+sources/1 = SubResource("TileSetAtlasSource_16hvj")
 
 [sub_resource type="LabelSettings" id="LabelSettings_op1xx"]
 font = ExtResource("2_ce3w2")
@@ -14,19 +44,33 @@ font_size = 63
 
 [node name="Main Menu" type="Node2D" unique_id=1626818044 node_paths=PackedStringArray("items")]
 script = ExtResource("1_1ehe0")
-items = [NodePath("CanvasLayer/Control/Label"), NodePath("CanvasLayer/Control/Start Button"), NodePath("CanvasLayer/Control/Quit Button")]
+items = [NodePath("CanvasLayer2/Control/Label"), NodePath("CanvasLayer2/Control/Start Button"), NodePath("CanvasLayer2/Control/Quit Button")]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=691433883]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1875251385]
+position = Vector2(-65, -65)
+scale = Vector2(4, 4)
+tile_map_data = PackedByteArray("AAABAAEAAQAAAAAAAAABAAIAAQAAAAAAAAABAAMAAQAAAAAAAAABAAQAAQAAAAAAAAACAAEAAQAAAAAAAAACAAIAAQAAAAAAAAACAAMAAQAAAAAAAAACAAQAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAADAAMAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAAEAAMAAQAAAAAAAAAEAAQAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAQAAQAAAAAAAAAGAAEAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAGAAQAAQAAAAAAAAAHAAEAAQAAAAAAAAAHAAIAAQAAAAAAAAAHAAMAAQAAAAAAAAAHAAQAAQAAAAAAAAAIAAEAAQAAAAAAAAAIAAIAAQAAAAAAAAAIAAMAAQAAAAAAAAAIAAQAAQAAAAAAAAABAAAAAQAAAAMAAAACAAAAAQAAAAMAAAADAAAAAQAAAAMAAAAEAAAAAQAAAAMAAAAFAAAAAQAAAAMAAAAGAAAAAQAAAAMAAAAHAAAAAQAAAAMAAAAIAAAAAQAAAAMAAAA=")
+tile_set = SubResource("TileSet_vr1f0")
+rendering_quadrant_size = 32
+physics_quadrant_size = 32
+script = ExtResource("5_cp0ys")
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=444068209]
+[node name="World" type="Node2D" parent="." unique_id=805012018]
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1339715343]
+
+[node name="DragLayer" type="Node2D" parent="CanvasLayer2" unique_id=948581287 groups=["Drag Layer"]]
+
+[node name="Control" type="Control" parent="CanvasLayer2" unique_id=444068209]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=2133214436]
+[node name="Label" type="Label" parent="CanvasLayer2/Control" unique_id=2133214436]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -44,7 +88,7 @@ label_settings = SubResource("LabelSettings_op1xx")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Start Button" type="Button" parent="CanvasLayer/Control" unique_id=1106125142]
+[node name="Start Button" type="Button" parent="CanvasLayer2/Control" unique_id=1106125142]
 custom_minimum_size = Vector2(350, 100)
 layout_mode = 1
 anchors_preset = 8
@@ -62,7 +106,7 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Start Button" unique_id=1967936384]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/Control/Start Button" unique_id=1967936384]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -72,7 +116,7 @@ grow_vertical = 2
 texture = ExtResource("1_28flt")
 expand_mode = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/Start Button" unique_id=1377485562]
+[node name="Label" type="Label" parent="CanvasLayer2/Control/Start Button" unique_id=1377485562]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -84,7 +128,7 @@ label_settings = SubResource("LabelSettings_fg7ea")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Quit Button" type="Button" parent="CanvasLayer/Control" unique_id=93557049]
+[node name="Quit Button" type="Button" parent="CanvasLayer2/Control" unique_id=93557049]
 custom_minimum_size = Vector2(350, 100)
 layout_mode = 1
 anchors_preset = 8
@@ -102,7 +146,7 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Quit Button" unique_id=1193405291]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/Control/Quit Button" unique_id=1193405291]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -112,7 +156,7 @@ grow_vertical = 2
 texture = ExtResource("1_28flt")
 expand_mode = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/Quit Button" unique_id=220499848]
+[node name="Label" type="Label" parent="CanvasLayer2/Control/Quit Button" unique_id=220499848]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -124,5 +168,16 @@ label_settings = SubResource("LabelSettings_fg7ea")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="pressed" from="CanvasLayer/Control/Start Button" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/Quit Button" to="." method="_on_quit_button_pressed"]
+[node name="Furniture" parent="." unique_id=1107894232 instance=ExtResource("6_yhxw7")]
+position = Vector2(256, 123)
+
+[node name="Furniture2" parent="." unique_id=249357398 instance=ExtResource("6_yhxw7")]
+position = Vector2(897, 386)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1365245750]
+anchor_mode = 0
+script = ExtResource("7_cp0ys")
+shake_strength = 3.0
+
+[connection signal="pressed" from="CanvasLayer2/Control/Start Button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CanvasLayer2/Control/Quit Button" to="." method="_on_quit_button_pressed"]
