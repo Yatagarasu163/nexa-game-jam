@@ -33,6 +33,8 @@ var furniture_mapping: Dictionary = {
 }
 var picked_furniture: Array[String] = []
 var picked_directions: Array[String] = []
+var generated_rules: Array[String] = []
+signal rules_updated
 enum FurnitureType {
 	BED,
 	TABLE,
@@ -99,7 +101,7 @@ func initialize() -> void:
 
 	for i  in randi_range(1, 5):
 		generate_rule()
-	
+	rules_updated.emit()
 	for i in range(start_items.size()):
 		var item = start_items[i]
 		var direction = get_direction_enum(picked_directions[i])
@@ -174,6 +176,8 @@ func generate_rule() -> String:
 				start_items.append(furniture_mapping[chosen])
 			elif key == "direction":
 				picked_directions.append(chosen)
+	generated_rules.append(sentence)
+	print(generated_rules)
 	return sentence
 
 func is_inventory_filled() -> bool:

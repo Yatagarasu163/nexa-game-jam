@@ -155,6 +155,15 @@ mouse_filter = 1
 script = ExtResource("4_wkftn")
 start_items = Array[int]([0, 0, 0, 0, 0])
 
-[node name="Node2D" parent="." unique_id=1952035235 instance=ExtResource("13_bktio")]
+[node name="Node2D" parent="." unique_id=1952035235 node_paths=PackedStringArray("label") instance=ExtResource("13_bktio")]
 position = Vector2(1131, 95)
 script = ExtResource("14_nrlyp")
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="Node2D" unique_id=1263324433]
+offset_left = -65.0
+offset_top = -145.0
+offset_right = 65.0
+offset_bottom = 145.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+autowrap_mode = 2
