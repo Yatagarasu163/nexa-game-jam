@@ -2,6 +2,8 @@ extends Node2D
 
 @onready var pivot: Node2D = $Pivot
 @onready var sprite: Sprite2D = $Pivot/Sprite2D
+@onready var raycast: RayCast2D = $Pivot/Sprite2D/RayCast2D
+@onready var area: Area2D = $Pivot/Sprite2D/Area2D
 
 @export var TileType: RoomTileControl.TileState
 
@@ -30,13 +32,8 @@ var swing_tween: Tween
 var current_state: GameManager.FurnitureState = GameManager.FurnitureState.IN_INVENTORY
 var original_parent: Node
 var facing_direction: GameManager.Direction
+var previous_state: GameManager.FurnitureState
 
-
-enum FurnitureState {
-	IN_INVENTORY,
-	DRAGGING,
-	IN_WORLD
-}
 
 func _ready() -> void:
 	world = get_tree().current_scene.find_child("World")
@@ -48,10 +45,19 @@ func _process(_delta: float) -> void:
 
 func _on_area_2d_mouse_entered() -> void:
 	GameManager.touching_furniture += 1
+	previous_state = current_state
+	if is_in_world:
+		current_state = GameManager.FurnitureState.HOVERING_WORLD
+	else:
+		current_state = GameManager.FurnitureState.HOVERING_INVENTORY
 	is_interactable = true
 
 func _on_area_2d_mouse_exited() -> void:
 	GameManager.touching_furniture -= 1
+	if is_in_world:
+		current_state = GameManager.FurnitureState.IN_WORLD
+	else:
+		current_state = GameManager.FurnitureState.IN_INVENTORY
 	is_interactable = false
 
 func rotate_painting(target_rotation: float) -> void:
@@ -120,17 +126,45 @@ func stop_swing() -> void:
 func update_furniture_scale() -> void:
 	var target_scale: Vector2
 	match current_state:
-		FurnitureState.IN_INVENTORY:
-			target_scale = Vector2(0.5, 0.5)
+		GameManager.FurnitureState.IN_INVENTORY:
+			target_scale = Vector2(0.3, 0.3)
 		
-		FurnitureState.DRAGGING:
+		GameManager.FurnitureState.DRAGGING:
 			target_scale = Vector2(1.25, 1.25)
 		
-		FurnitureState.IN_WORLD:
+		GameManager.FurnitureState.IN_WORLD:
 			target_scale = Vector2.ONE
+		
+		GameManager.FurnitureState.HOVERING_INVENTORY:
+			target_scale = Vector2(0.4, 0.4)
+		
+		GameManager.FurnitureState.HOVERING_WORLD:
+			target_scale = Vector2(1.1, 1.1)
 	
 	if scale != target_scale:
 		scale = lerp(scale, target_scale, SMOOTHING_FACTOR * 2)
+
+func check_direction() -> void:
+	var detected_areas: Array[Area2D] = []
+	
+	raycast.force_raycast_update()
+	
+	while raycast.is_colliding():
+		var collider = raycast.get_collider()
+
+		if collider is Area2D:
+			detected_areas.append(collider)
+		
+		raycast.add_exception(collider)
+		raycast.force_raycast_update()
+	
+	raycast.clear_exceptions()
+
+	if detected_areas.size() > 0:
+		for area in detected_areas:
+			if area.get_parent().is_in_group("Door"):
+				print("Leg section is facing the door!")
+				break
 
 func check_interaction(_delta: float) -> void:
 	if is_interactable: 
@@ -150,14 +184,16 @@ func check_interaction(_delta: float) -> void:
 			start_swing()
 		if Input.is_action_just_pressed("Rotate"):
 			rotate_tween(false)
+			check_overlaps()
 	if Input.is_action_just_released("Click") and is_picked_up:
 		if global_position != previous_position:
 			global_position = lerp(global_position , get_global_mouse_position(), SMOOTHING_FACTOR)
+		
+		check_overlaps()
 		is_picked_up = false
 		previous_position = Vector2.ZERO
-		stop_swing()
 		var target_position = round(get_global_mouse_position() / GameManager.item_size)
-		
+
 		# in inventory space
 		if GameManager.is_in_inventory_area \
 		# is touching other furniture
@@ -178,8 +214,9 @@ func check_interaction(_delta: float) -> void:
 				GameManager.inventory_count -= 1
 				is_in_world = true
 			target_position *= GameManager.item_size
+			current_state = GameManager.FurnitureState.IN_WORLD
 			place_at(target_position)
-			
+		
 	if is_picked_up:
 		current_state = GameManager.FurnitureState.DRAGGING
 		# Lerps the furniture to the player's mouse
@@ -202,3 +239,33 @@ func place_at(target_position: Vector2):
 	reparent(world)
 	previous_placed_position = target_position
 	original_parent = world
+	stop_swing()
+
+func check_overlaps() -> void:
+	var overlapping_areas = area.get_overlapping_areas()
+	var collider = null
+	if overlapping_areas.size() > 0:
+		for collision in overlapping_areas:
+			collider = collision
+			while collider != null and !collider.is_in_group("Furniture"):
+				collider = collider.get_parent()
+	
+		if collider != null and !is_picked_up and is_in_world:
+			is_interactable = false
+			is_picked_up = false
+			is_in_world = false
+			current_state = GameManager.FurnitureState.IN_INVENTORY
+			GameManager.inventory.slot_furniture(self)
+
+func on_area_2d_area_entered(collision: Area2D) -> void:
+	var collider = collision
+	
+	while collider != null and !collider.is_in_group("Furniture"):
+		collider = collider.get_parent()
+
+	if collider != null and !is_picked_up and is_in_world:
+		is_interactable = false
+		is_picked_up = false
+		is_in_world = false
+		current_state = GameManager.FurnitureState.IN_INVENTORY
+		GameManager.inventory.slot_furniture(self)

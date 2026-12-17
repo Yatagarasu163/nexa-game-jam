@@ -9,11 +9,14 @@ extends Control
 var slots: Array = []
 var submit_start_position_y: float
 var summon_next_button: bool = false
+var inventory_filled: bool = false
+var inventory_check_timer: float = 0.0
+var is_submit_button_pressed: bool = false
+var is_initialized: bool = false
 
 func _ready() -> void:
-	GameManager.inventory = self
-	await get_tree().create_timer(1).timeout
-	GameManager.initialize()
+	submit_button.visible = false
+	next_button.visible = false
 	submit_start_position_y = rect.global_position.y + 1000
 	submit_button.global_position.x = get_viewport_rect().size.x * 0.8
 	submit_button.global_position.y = submit_start_position_y
@@ -21,7 +24,11 @@ func _ready() -> void:
 	next_button.global_position.y = submit_start_position_y 
 	next_button.size = submit_button.size
 	next_button.text = "Next"
-	
+	GameManager.inventory = self
+	await get_tree().create_timer(1).timeout
+	GameManager.initialize()
+	await get_tree().create_timer(2).timeout
+	is_initialized = true
 
 func _process(_delta: float) -> void:
 	if is_mouse_inside_inventory():
@@ -29,24 +36,35 @@ func _process(_delta: float) -> void:
 	else:
 		GameManager.is_in_inventory_area = false
 	
-	if GameManager.inventory_count <= 0:
+
+	if inventory_check_timer >= 1.0 && is_initialized:
+		inventory_filled = GameManager.is_inventory_filled()
+		inventory_check_timer = 0.0
+	else:
+		inventory_check_timer += _delta
+
+	if !inventory_filled && !is_submit_button_pressed && is_initialized:
+		submit_button.visible = true
 		if submit_button.global_position.y - rect.global_position.y > 0: 
+			# print("LERPING")
 			submit_button.global_position.y = lerp(submit_button.global_position.y, rect.global_position.y - (submit_button.size.y	/ 2) , GameManager.SMOOTHING_FACTOR)
 		else:
 			submit_button.global_position.y = rect.global_position.y - (submit_button.size.y / 2)
 	else:
-		if submit_button.global_position.y - submit_start_position_y > 100:
+		if submit_button.global_position.y - submit_start_position_y > 5:
 			submit_button.global_position.y = lerp(submit_button.global_position.y, submit_start_position_y, GameManager.SMOOTHING_FACTOR)
 		else:
 			submit_button.global_position.y = submit_start_position_y
 	
 	if summon_next_button: 
+		submit_button.visible = false
+		next_button.visible = true
 		if next_button.global_position.y - rect.global_position.y > 0:
 			next_button.global_position.y = lerp(next_button.global_position.y, rect.global_position.y - (next_button.size.y / 2), GameManager.SMOOTHING_FACTOR)
 		else:
 			next_button.global_position.y = rect.global_position.y - (next_button.size.y / 2)
 			summon_next_button = false
-
+	
 func is_mouse_inside_inventory() -> bool:
 	return rect.get_global_rect().has_point(rect.get_global_mouse_position())
 
@@ -81,10 +99,16 @@ func _on_submit_button_pressed() -> void:
 	submit_button.visible = false
 
 	# Checking logic goes here
+	# Check if leg section of the bed is facing the door
+	for furniture in GameManager.loaded_furnitures:
+		if furniture.furniture_type == GameManager.FurnitureType.BED:
+			furniture.check_direction()
 
 	next_button.visible = true
 	next_button.global_position.x = get_viewport_rect().size.x * 0.8
 	next_button.global_position.y = submit_start_position_y
+
+	is_submit_button_pressed = true
 
 	summon_next_button = true
 

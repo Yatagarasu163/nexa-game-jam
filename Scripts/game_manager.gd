@@ -25,7 +25,9 @@ enum Direction {
 enum FurnitureState {
 	IN_INVENTORY,
 	DRAGGING,
-	IN_WORLD
+	IN_WORLD, 
+	HOVERING_INVENTORY, 
+	HOVERING_WORLD
 }
 # checks for how many items are currently in the inventory (lagging narish)
 var inventory_count: int = 0
@@ -56,9 +58,13 @@ func initialize() -> void:
 		loaded_furnitures.append(spawned_item)
 	inventory_count = loaded_furnitures.size()
 	inventory.initialize_slots(loaded_furnitures.size())
+	inventory.submit_button.visible = false
 
 
-func _process(_delta: float) -> void:
-	if Input.is_key_pressed(KEY_SPACE):
-		for door in doors:
-			door.check_door()
+func is_inventory_filled() -> bool:
+	for slot in inventory.inventory.get_children():
+		if slot.get_children().size() > 0:
+			for child in slot.get_children():
+				if child.is_in_group("Furniture"):
+					return true
+	return false

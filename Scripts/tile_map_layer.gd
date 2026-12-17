@@ -8,6 +8,7 @@ enum TileState {
 @export var door_scene: PackedScene
 @export var window_scene: PackedScene
 var map_size: Vector2i
+var occupied_tiles_array: Array = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

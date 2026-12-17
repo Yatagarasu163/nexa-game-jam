@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_11oyi"]
 size = Vector2(64, 64)
 
-[node name="Door" type="Node2D" unique_id=712879527]
+[node name="Door" type="Node2D" unique_id=712879527 groups=["Door"]]
 script = ExtResource("1_3kr4k")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=485679577]

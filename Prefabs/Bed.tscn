@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://c3vm26ork37pe"]
 
 [ext_resource type="Script" uid="uid://bqdh5ru8ejbdr" path="res://Scripts/bed.gd" id="1_5f365"]
-[ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://Visuals/icon.svg" id="2_catgl"]
+[ext_resource type="Texture2D" uid="uid://chdlsskufdtru" path="res://Visuals/furnitures.png" id="2_5f365"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kr4k"]
+atlas = ExtResource("2_5f365")
+region = Rect2(0, 0, 16, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jqmmp"]
-size = Vector2(128, 128)
+size = Vector2(16.000324, 31.99968)
 
 [node name="Furniture" type="Node2D" unique_id=1107894232 groups=["Furniture"]]
 script = ExtResource("1_5f365")
@@ -18,14 +22,21 @@ position = Vector2(0, -53)
 [node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=1943461543]
 position = Vector2(0, 53)
 rotation = -0.00032437386
-texture = ExtResource("2_catgl")
+scale = Vector2(7, 7)
+texture = SubResource("AtlasTexture_3kr4k")
 
 [node name="Area2D" type="Area2D" parent="Pivot/Sprite2D" unique_id=45296329]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Sprite2D/Area2D" unique_id=1345548043]
+position = Vector2(0.00048637352, -0.00016387423)
 shape = SubResource("RectangleShape2D_jqmmp")
 
-[connection signal="area_entered" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_area_entered"]
+[node name="RayCast2D" type="RayCast2D" parent="Pivot/Sprite2D" unique_id=544423986]
+target_position = Vector2(0, 5000)
+collide_with_areas = true
+collide_with_bodies = false
+
+[connection signal="area_entered" from="Pivot/Sprite2D/Area2D" to="." method="on_area_2d_area_entered"]
 [connection signal="area_exited" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_area_exited"]
 [connection signal="mouse_entered" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_mouse_exited"]
