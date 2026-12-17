@@ -6,11 +6,13 @@ var music_player: AudioStreamPlayer
 	preload("res://Audio/Sound Effects/Pickup.wav")
 ]
 @onready var sound_effect: Array = [
-	preload("res://Audio/Sound Effects/Pickup.wav")
+	preload("res://Audio/Sound Effects/Pickup.wav"),
+	preload("res://Audio/Sound Effects/Click.wav")
 ]
 
 enum SFX {
-	PICKUP
+	PICKUP,
+	CLICK
 }
 
 func _ready() -> void:
