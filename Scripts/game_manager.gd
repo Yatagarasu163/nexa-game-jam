@@ -11,7 +11,16 @@ var furniture_prefabs = [
 ]
 var loaded_furnitures: Array = []
 enum FurnitureType {
-	BED
+	BED,
+	TABLE,
+	CHAIR,
+	CLOSET
+}
+enum Direction {
+	DOWN,
+	LEFT,
+	UP,
+	RIGHT
 }
 enum FurnitureState {
 	IN_INVENTORY,

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://3gx3rkfap8u5"]
 
 [ext_resource type="Script" uid="uid://bm86en5dkyywc" path="res://Scripts/uninteractable_furniture.gd" id="1_d206x"]
-[ext_resource type="Texture2D" uid="uid://ctut2gcoscqca" path="res://Prefabs/Buff Miaw but smol.png" id="2_d206x"]
+[ext_resource type="Texture2D" uid="uid://ctut2gcoscqca" path="res://Visuals/Buff Miaw but smol.png" id="2_d206x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_11oyi"]
 size = Vector2(64, 64)

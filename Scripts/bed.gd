@@ -29,6 +29,7 @@ var position_tween: Tween
 var swing_tween: Tween
 var current_state: GameManager.FurnitureState = GameManager.FurnitureState.IN_INVENTORY
 var original_parent: Node
+var facing_direction: GameManager.Direction
 
 
 enum FurnitureState {
@@ -72,7 +73,10 @@ func rotate_tween(reset_rotation: bool) -> void:
 			sprite.rotation_degrees + 90,
 			0.1
 		).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_IN_OUT)
+		
+		facing_direction = (facing_direction +1) % GameManager.Direction.size()
 	else:
+		facing_direction = GameManager.Direction.DOWN
 		rotation_tween.tween_property(
 			sprite,
 			"rotation_degrees",
