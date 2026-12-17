@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://br6pe71oegrb" path="res://Prefabs/Furniture/Door.tscn" id="6_tj5wv"]
 [ext_resource type="PackedScene" uid="uid://3gx3rkfap8u5" path="res://Prefabs/Furniture/Window.tscn" id="7_or7tv"]
 [ext_resource type="PackedScene" uid="uid://dgjjjxl7t2p7q" path="res://Prefabs/UI.tscn" id="11_esopp"]
+[ext_resource type="PackedScene" uid="uid://ujyxrmq7b5a0" path="res://Prefabs/Furniture/Uninteractable Furniture/rule_background.tscn" id="13_bktio"]
+[ext_resource type="Script" uid="uid://c71ayqbaxe1hs" path="res://Scripts/rule.gd" id="14_nrlyp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_133si"]
 texture = ExtResource("2_t7iv1")
@@ -136,6 +138,7 @@ window_scene = ExtResource("7_or7tv")
 [node name="DragLayer" type="Node2D" parent="CanvasLayer" unique_id=2002696825 groups=["Drag Layer"]]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1796439916]
+position = Vector2(62, -67)
 anchor_mode = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 2.5
@@ -151,3 +154,7 @@ mouse_filter = 1
 [node name="Starter Node" type="Node2D" parent="." unique_id=1465509110]
 script = ExtResource("4_wkftn")
 start_items = Array[int]([0, 0, 0, 0, 0])
+
+[node name="Node2D" parent="." unique_id=1952035235 instance=ExtResource("13_bktio")]
+position = Vector2(1131, 95)
+script = ExtResource("14_nrlyp")

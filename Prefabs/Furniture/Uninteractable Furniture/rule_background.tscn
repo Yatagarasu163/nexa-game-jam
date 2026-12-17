@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ujyxrmq7b5a0"]
+
+[ext_resource type="Texture2D" uid="uid://ba0k1nn5wmq3w" path="res://Visuals/rule_backgound.png" id="1_16rro"]
+
+[node name="Node2D" type="Node2D" unique_id=1952035235]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1391694542]
+scale = Vector2(5, 5)
+texture = ExtResource("1_16rro")
