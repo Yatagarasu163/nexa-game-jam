@@ -92,7 +92,6 @@ func initialize() -> void:
 	inventory.initialize_slots(loaded_furnitures.size())
 	inventory.submit_button.visible = false
 
-	
 func generate_rule() -> String:
 	var sentence: String = templates.pick_random()
 	for key in word_pools.keys():
