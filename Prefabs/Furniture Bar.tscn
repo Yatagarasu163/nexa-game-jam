@@ -16,7 +16,6 @@ grow_vertical = 2
 script = ExtResource("1_65txg")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1081391920]
-follow_viewport_enabled = true
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=461168492]
 offset_left = -1.0
