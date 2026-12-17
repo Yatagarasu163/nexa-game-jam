@@ -5,16 +5,16 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w0u04"]
 atlas = ExtResource("2_y5qpw")
-region = Rect2(0, 16, 32, 32)
+region = Rect2(0, 32, 16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_11oyi"]
-size = Vector2(32, 8)
+size = Vector2(16, 16)
 
 [node name="Window" type="Node2D" unique_id=712879527]
 script = ExtResource("1_d206x")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=485679577]
-scale = Vector2(2, 2)
+scale = Vector2(4, 4)
 texture = SubResource("AtlasTexture_w0u04")
 
 [node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=116621079]

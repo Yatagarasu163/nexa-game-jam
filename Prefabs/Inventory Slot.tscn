@@ -5,7 +5,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_16hvj"]
 atlas = ExtResource("2_20tnb")
-region = Rect2(32, 80, 16, 16)
+region = Rect2(0, 80, 16, 16)
 
 [node name="Control" type="Control" unique_id=115646666]
 layout_mode = 3
