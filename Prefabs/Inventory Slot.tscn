@@ -7,3 +7,5 @@ layout_mode = 3
 anchors_preset = 0
 size_flags_horizontal = 3
 script = ExtResource("1_u1mhg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1210999787]

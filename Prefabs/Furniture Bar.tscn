@@ -22,7 +22,7 @@ offset_left = -1.0
 offset_top = 527.0
 offset_right = 1159.0
 offset_bottom = 736.0
-color = Color(5.583167e-06, 0.8741362, 0.7829308, 1)
+color = Color(1, 1, 1, 0)
 
 [node name="Inventory" type="HBoxContainer" parent="CanvasLayer" unique_id=1202823774]
 z_index = 2

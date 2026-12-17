@@ -21,6 +21,8 @@ GameManager="*uid://byt8f2tol2qny"
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1090
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
