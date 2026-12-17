@@ -22,7 +22,7 @@ position = Vector2(0, -53)
 [node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=1943461543]
 position = Vector2(0, 53)
 rotation = -0.00032437386
-scale = Vector2(7, 7)
+scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_3kr4k")
 
 [node name="Area2D" type="Area2D" parent="Pivot/Sprite2D" unique_id=45296329]
@@ -38,5 +38,3 @@ collide_with_bodies = false
 
 [connection signal="area_entered" from="Pivot/Sprite2D/Area2D" to="." method="on_area_2d_area_entered"]
 [connection signal="area_exited" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_area_exited"]
-[connection signal="mouse_entered" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_mouse_entered"]
-[connection signal="mouse_exited" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_mouse_exited"]

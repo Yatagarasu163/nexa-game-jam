@@ -8,7 +8,9 @@ var tileControl: RoomTileControl
 var start_items: Array = [FurnitureType.BED, FurnitureType.BED, FurnitureType.BED]
 var furniture_prefabs = [
 	preload("res://Prefabs/Furniture/Bed.tscn"),
-	preload("res://Prefabs/Furniture/Table.tscn")
+	preload("res://Prefabs/Furniture/Table.tscn"),
+	preload("res://Prefabs/Furniture/Bookshelf.tscn"),
+	preload("res://Prefabs/Furniture/Closet.tscn")
 ]
 var loaded_furnitures: Array = []
 var templates: Array[String] = [
@@ -20,8 +22,14 @@ var templates: Array[String] = [
 ]
 var word_pools: Dictionary = {
 	"family member": ["father", "mother", "grandmother", "grandfather", "aunt", "uncle"],
-	"furniture": ["bed", "desk", "closet", "bookshelf"],
+	"furniture": ["bed", "desk", "bookshelf", "closet"],
 	"direction": ["North", "South", "East", "West", "North East", "South East","North West", "South West"]
+}
+var furniture_mapping: Dictionary = {
+	"bed": FurnitureType.BED,
+	"desk": FurnitureType.TABLE,
+	"bookshelf": FurnitureType.BOOKSHELF, 
+	"closet": FurnitureType.CLOSET
 }
 var picked_furniture: Array[String] = []
 var picked_directions: Array[String] = []
@@ -71,26 +79,83 @@ var SMOOTHING_FACTOR: float = 0.1
 # Camera
 var camera: Camera2D
 
+var requested_direction: GameManager.EightWind
+
 func _ready() -> void:
 	doors.clear()
-	start_items.clear()
 	picked_furniture.clear()
 	picked_directions.clear()
-	print(generate_rule())
-	print(picked_furniture)
-	print(picked_directions)
-	print(start_items)
 
 # Initialize furnitures once inventory has loaded everything
 func initialize() -> void:
-	for item in start_items:
+	start_items.clear()
+	picked_furniture.clear()
+	picked_directions.clear()
+
+	for i  in randi_range(1, 5):
+		generate_rule()
+	
+	for i in range(start_items.size()):
+		var item = start_items[i]
+		var direction = get_direction_enum(picked_directions[i])
+
 		var spawned_item = furniture_prefabs[item].instantiate()
-		inventory.add_child.call_deferred(spawned_item)
-		spawned_item.global_position = inventory.inventory.global_position + (Vector2.RIGHT * 10000)
+		inventory.add_child(spawned_item)
+
+		spawned_item.global_position = inventory.inventory.global_position + Vector2.RIGHT * 10000
+		spawned_item.furniture_type = item
+
+		var score_system = tileControl.score_system_scene.instantiate()
+		score_system.tilemap = tileControl
+
+		var target_cell = tileControl.get_quadrant_target(direction)
+
+		if target_cell != Vector2i(-1, -1):
+			score_system.position = tileControl.map_to_local(target_cell)
+			tileControl.add_child(score_system)
+
+			spawned_item.score_system = score_system
+			spawned_item.requested_direction = direction 
+
 		loaded_furnitures.append(spawned_item)
+	
 	inventory_count = loaded_furnitures.size()
 	inventory.initialize_slots(loaded_furnitures.size())
 	inventory.submit_button.visible = false
+
+
+
+	# for item in start_items:
+	# 	print("Item: ", item)
+	# 	var spawned_item = furniture_prefabs[item].instantiate()
+	# 	inventory.add_child.call_deferred(spawned_item)
+	# 	spawned_item.global_position = inventory.inventory.global_position + (Vector2.RIGHT * 10000)
+	# 	spawned_item.furniture_type = item
+	# 	loaded_furnitures.append(spawned_item)
+	# inventory_count = loaded_furnitures.size()
+	# inventory.initialize_slots(loaded_furnitures.size())
+	# inventory.submit_button.visible = false
+
+func get_direction_enum(direction: String) -> EightWind:
+	match direction:
+		"North":
+			return EightWind.North
+		"South":
+			return EightWind.South
+		"East":
+			return EightWind.East
+		"West":
+			return EightWind.West
+		"North East":
+			return EightWind.North_East
+		"North West":
+			return EightWind.North_West
+		"South East":
+			return EightWind.South_East
+		"South West":
+			return EightWind.South_West
+
+	return EightWind.North
 
 func generate_rule() -> String:
 	var sentence: String = templates.pick_random()
@@ -101,7 +166,7 @@ func generate_rule() -> String:
 			sentence = sentence.replace(token, chosen)
 			if key == "furniture":
 				picked_furniture.append(chosen)
-				start_items.append(chosen)
+				start_items.append(furniture_mapping[chosen])
 			elif key == "direction":
 				picked_directions.append(chosen)
 	return sentence

@@ -7,18 +7,113 @@ enum TileState {
 
 @export var door_scene: PackedScene
 @export var window_scene: PackedScene
+
+var score_system_scene: PackedScene = preload("res://Prefabs/score_position.tscn")
+
 var map_size: Vector2i
+var room_rect: Rect2i
 var occupied_tiles_array: Array = []
+
+var directional_tiles: Dictionary = {
+	GameManager.EightWind.North: [],
+	GameManager.EightWind.South: [],
+	GameManager.EightWind.East: [],
+	GameManager.EightWind.West: [],
+	GameManager.EightWind.North_East: [],
+	GameManager.EightWind.North_West: [],
+	GameManager.EightWind.South_East: [],
+	GameManager.EightWind.South_West: []
+}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	GameManager.tileControl = self
-	map_size = get_used_rect().size
-	spawn_objects()
 
-func GenerateRoom() -> void:
+	room_rect = get_used_rect()
+	map_size = get_used_rect().size
+
+	spawn_objects()
+	initialize_occupied_tiles()
+
+func initialize_occupied_tiles() -> void:
+	occupied_tiles_array.clear()
+
+	for y in range(map_size.y):
+		var row: Array = []
+
+		for x in range(map_size.x):
+			var cell = room_rect.position + Vector2i(x, y)
+			row.append(CheckWall(cell))
+
+		occupied_tiles_array.append(row)
+
+	initialize_directional_tiles()
+
+func get_matrix_tile(cell: Vector2i) -> TileState:
+	var matrix_position = cell - room_rect.position
+	return occupied_tiles_array[matrix_position.y][matrix_position.x]
+
+func initialize_directional_tiles() -> void:
+	for direction in directional_tiles.keys():
+		directional_tiles[direction].clear()
 	
-	pass
+	var center = Vector2(room_rect.position) + Vector2(room_rect.size) / 2.0
+
+	var direction_order = [
+			GameManager.EightWind.East,
+			GameManager.EightWind.South_East,
+			GameManager.EightWind.South,
+			GameManager.EightWind.South_West,
+			GameManager.EightWind.West,
+			GameManager.EightWind.North_West,
+			GameManager.EightWind.North,
+			GameManager.EightWind.North_East
+	]
+
+	for y in range(map_size.y):
+		for x in range(map_size.x):
+			if occupied_tiles_array[y][x] != TileState.Floor:
+				continue
+
+			var cell = room_rect.position + Vector2i(x, y)
+			var tile_center = Vector2(cell) + Vector2(0.5, 0.5)
+			var difference = tile_center - center
+
+			if difference.length_squared() < 0.01:
+				continue
+			
+			var angle = atan2(difference.y, difference.x)
+			var sector = posmod(roundi(angle / (PI / 4.0)), 8)
+
+			var direction = direction_order[sector]
+			directional_tiles[direction].append(cell)
+
+func get_quadrant_target(direction: GameManager.EightWind) -> Vector2i:
+	var candidates: Array = directional_tiles[direction]
+
+	if candidates.is_empty():
+		return Vector2i(-1, -1)
+
+	# Calculate the average position of all valid floor tiles.
+	var center := Vector2.ZERO
+
+	for cell in candidates:
+		center += Vector2(cell)
+
+	center /= candidates.size()
+
+	# Find the valid tile closest to the quadrant's center.
+	var best_cell: Vector2i = candidates[0]
+	var shortest_distance := INF
+
+	for cell in candidates:
+		var distance = Vector2(cell).distance_squared_to(center)
+
+		if distance < shortest_distance:
+			shortest_distance = distance
+			best_cell = cell
+
+	return best_cell
 
 func get_edge_tiles() -> Array:
 	var edge_tiles = []

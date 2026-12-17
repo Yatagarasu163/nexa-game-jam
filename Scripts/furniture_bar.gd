@@ -5,6 +5,8 @@ extends Control
 @onready var inventory_slot: PackedScene = preload("res://Prefabs/Inventory Slot.tscn")
 @onready var submit_button: Button = $CanvasLayer/Button
 @onready var next_button: Button = $CanvasLayer/NextButton
+@onready var complete_screen: ColorRect = $CanvasLayer/ColorRect
+@onready var score_label: Label = $CanvasLayer/ColorRect/Label2
 
 var slots: Array = []
 var submit_start_position_y: float
@@ -25,7 +27,7 @@ func _ready() -> void:
 	next_button.size = submit_button.size
 	next_button.text = "Next"
 	GameManager.inventory = self
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(3).timeout
 	GameManager.initialize()
 	await get_tree().create_timer(2).timeout
 	is_initialized = true

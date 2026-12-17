@@ -16,6 +16,10 @@ line_spacing = 0.0
 font = ExtResource("4_jomqb")
 font_size = 32
 
+[sub_resource type="LabelSettings" id="LabelSettings_7dnkp"]
+font = ExtResource("4_jomqb")
+font_size = 32
+
 [node name="FurnitureBar" type="Control" unique_id=1744388591]
 layout_mode = 3
 anchors_preset = 15
@@ -81,9 +85,37 @@ label_settings = SubResource("LabelSettings_11oyi")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1173025152]
+offset_right = 1181.0
+offset_bottom = 678.0
+color = Color(0.029506557, 0.029506557, 0.029506557, 0.31764707)
+
+[node name="Label" type="Label" parent="CanvasLayer/ColorRect" unique_id=923629320]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 1150.0
+offset_bottom = 156.0
+text = "Level Complete!"
+label_settings = SubResource("LabelSettings_7dnkp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/ColorRect" unique_id=1004468899]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 167.0
+offset_right = 1154.0
+offset_bottom = 320.0
+text = "Score: "
+label_settings = SubResource("LabelSettings_7dnkp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="NextButton" type="Button" parent="CanvasLayer" unique_id=303059510]
-offset_right = 8.0
-offset_bottom = 8.0
+offset_right = 187.0
+offset_bottom = 76.0
+flat = true
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/NextButton" unique_id=1317839851]
 layout_mode = 0

@@ -20,6 +20,9 @@ extends Node2D
 @export var swing_angle: float = 12.0
 @export var swing_duration: float = 0.4
 
+@export_group("SCORING")
+var score_system: Node2D
+
 
 var is_interactable: bool = false
 var is_picked_up: bool = false
@@ -33,11 +36,14 @@ var current_state: GameManager.FurnitureState = GameManager.FurnitureState.IN_IN
 var original_parent: Node
 var facing_direction: GameManager.Direction
 var previous_state: GameManager.FurnitureState
+var requested_direction: GameManager.EightWind
 
 
 func _ready() -> void:
 	world = get_tree().current_scene.find_child("World")
 	drag_layer = get_tree().current_scene.find_child("DragLayer")
+	area.mouse_entered.connect(_on_area_2d_mouse_entered)
+	area.mouse_exited.connect(_on_area_2d_mouse_exited)
 
 
 func _process(_delta: float) -> void:
@@ -276,3 +282,15 @@ func check_overlaps() -> void:
 # 		is_in_world = false
 # 		current_state = GameManager.FurnitureState.IN_INVENTORY
 # 		GameManager.inventory.slot_furniture(self)
+
+func get_placement_score() -> float:
+	var cell = GameManager.tileControl.local_to_map(
+		GameManager.tileControl.to_local(global_position)
+		)
+	
+	var score = score_system.get_cell_score(cell)
+
+	if score == INF: 
+		return 0.0
+	
+	return (score / score_system.initial_score) * 100.0
