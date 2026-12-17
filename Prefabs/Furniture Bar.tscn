@@ -1,10 +1,20 @@
 [gd_scene format=3 uid="uid://1o6dat12jyeb"]
 
 [ext_resource type="Script" uid="uid://x0j2ffa7k7ys" path="res://Scripts/furniture_bar.gd" id="1_65txg"]
-[ext_resource type="PackedScene" uid="uid://cler8n30bncry" path="res://Prefabs/Inventory Slot.tscn" id="2_gijap"]
+[ext_resource type="Texture2D" uid="uid://chdlsskufdtru" path="res://Visuals/furnitures.png" id="3_4f4t2"]
+[ext_resource type="FontFile" uid="uid://hexk0uioiq4e" path="res://Visuals/Silkscreen-Regular.ttf" id="4_jomqb"]
 
 [sub_resource type="Theme" id="Theme_7dnkp"]
 default_base_scale = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11oyi"]
+atlas = ExtResource("3_4f4t2")
+region = Rect2(0, 64, 32, 16)
+
+[sub_resource type="LabelSettings" id="LabelSettings_11oyi"]
+line_spacing = 0.0
+font = ExtResource("4_jomqb")
+font_size = 32
 
 [node name="FurnitureBar" type="Control" unique_id=1744388591]
 layout_mode = 3
@@ -37,21 +47,6 @@ theme = SubResource("Theme_7dnkp")
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="Control" parent="CanvasLayer/Inventory" unique_id=115646666 instance=ExtResource("2_gijap")]
-layout_mode = 2
-
-[node name="Control2" parent="CanvasLayer/Inventory" unique_id=1075235367 instance=ExtResource("2_gijap")]
-layout_mode = 2
-
-[node name="Control3" parent="CanvasLayer/Inventory" unique_id=577716303 instance=ExtResource("2_gijap")]
-layout_mode = 2
-
-[node name="Control4" parent="CanvasLayer/Inventory" unique_id=965051539 instance=ExtResource("2_gijap")]
-layout_mode = 2
-
-[node name="Control5" parent="CanvasLayer/Inventory" unique_id=728354767 instance=ExtResource("2_gijap")]
-layout_mode = 2
-
 [node name="Button" type="Button" parent="CanvasLayer" unique_id=1102406377]
 top_level = true
 offset_left = 903.0
@@ -59,11 +54,41 @@ offset_top = 488.0
 offset_right = 1090.0
 offset_bottom = 564.0
 pivot_offset = Vector2(0, 39)
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Button" unique_id=852850309]
+layout_mode = 0
+offset_right = 187.0
+offset_bottom = 75.0
+texture = SubResource("AtlasTexture_11oyi")
+
+[node name="Label" type="Label" parent="CanvasLayer/Button" unique_id=1771181173]
+layout_mode = 0
+offset_right = 187.0
+offset_bottom = 75.0
 text = "Submit"
+label_settings = SubResource("LabelSettings_11oyi")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="NextButton" type="Button" parent="CanvasLayer" unique_id=303059510]
 offset_right = 8.0
 offset_bottom = 8.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/NextButton" unique_id=1317839851]
+layout_mode = 0
+offset_right = 187.0
+offset_bottom = 75.0
+texture = SubResource("AtlasTexture_11oyi")
+
+[node name="Label" type="Label" parent="CanvasLayer/NextButton" unique_id=963372162]
+layout_mode = 0
+offset_right = 187.0
+offset_bottom = 75.0
+text = "Next"
+label_settings = SubResource("LabelSettings_11oyi")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="mouse_entered" from="CanvasLayer/ColorRect" to="." method="_on_mouse_enter"]
 [connection signal="mouse_exited" from="CanvasLayer/ColorRect" to="." method="_on_mouse_exit"]

@@ -184,6 +184,7 @@ func check_interaction(_delta: float) -> void:
 				previous_position = global_position
 			start_swing()
 		if Input.is_action_just_pressed("Rotate"):
+			AudioManager.play_sfx(AudioManager.SFX.ROTATE)
 			rotate_tween(false)
 			check_overlaps()
 	if Input.is_action_just_released("Click") and is_picked_up:
