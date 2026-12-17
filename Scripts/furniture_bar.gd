@@ -17,6 +17,7 @@ var is_submit_button_pressed: bool = false
 var is_initialized: bool = false
 
 func _ready() -> void:
+	complete_screen.visible = false
 	submit_button.visible = false
 	next_button.visible = false
 	submit_start_position_y = rect.global_position.y + 1000
@@ -111,12 +112,24 @@ func _on_submit_button_pressed() -> void:
 	next_button.global_position.y = submit_start_position_y
 
 	is_submit_button_pressed = true
+	AudioManager.play_sfx(AudioManager.SFX.CLICK)
+
+	GameManager.calculate_furniture_scores()
+
+	var score = 0
+	inventory.visible = false
+	complete_screen.visible = true
+
+	for x in range(GameManager.total_score):
+		score = x
+		score_label.text = "Score: " + str(score)
+
+		if (GameManager.total_score - score) < 200:
+			await get_tree().create_timer(0.00001).timeout
 
 	summon_next_button = true
 
 
-	pass # Replace with function body.
-
-
 func _on_next_button_pressed() -> void:
-	pass # Replace with function body.
+	AudioManager.play_sfx(AudioManager.SFX.CLICK)
+	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")

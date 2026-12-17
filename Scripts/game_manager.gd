@@ -79,6 +79,9 @@ var SMOOTHING_FACTOR: float = 0.1
 # Camera
 var camera: Camera2D
 
+var furniture_scores: Dictionary = {}
+var total_score: float = 0.0
+
 var requested_direction: GameManager.EightWind
 
 func _ready() -> void:
@@ -110,12 +113,19 @@ func initialize() -> void:
 
 		var target_cell = tileControl.get_quadrant_target(direction)
 
+		if target_cell == Vector2i(-1, -1):
+			print("No valid target for direction: ", direction)
+		else:
+			print("Target cell: ", target_cell)
+
 		if target_cell != Vector2i(-1, -1):
 			score_system.position = tileControl.map_to_local(target_cell)
 			tileControl.add_child(score_system)
 
 			spawned_item.score_system = score_system
 			spawned_item.requested_direction = direction 
+		else:
+			push_warning("Could not create score system for: " + str(direction))
 
 		loaded_furnitures.append(spawned_item)
 	
@@ -178,3 +188,13 @@ func is_inventory_filled() -> bool:
 				if child.is_in_group("Furniture"):
 					return true
 	return false
+
+func calculate_furniture_scores() -> void:
+	furniture_scores.clear() 
+	total_score = 0.0
+
+	for furniture in loaded_furnitures:
+		var score = furniture.get_placement_score()
+
+		furniture_scores[furniture] = score
+		total_score += score * 100

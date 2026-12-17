@@ -22,7 +22,7 @@ position = Vector2(0, -53)
 [node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=2100401866]
 position = Vector2(0, 53)
 rotation = -0.00032437386
-scale = Vector2(6, 6)
+scale = Vector2(5, 5)
 texture = SubResource("AtlasTexture_i281v")
 
 [node name="Area2D" type="Area2D" parent="Pivot/Sprite2D" unique_id=1574696714]

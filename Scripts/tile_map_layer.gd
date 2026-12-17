@@ -8,7 +8,7 @@ enum TileState {
 @export var door_scene: PackedScene
 @export var window_scene: PackedScene
 
-var score_system_scene: PackedScene = preload("res://Prefabs/score_position.tscn")
+@onready var score_system_scene: PackedScene = preload("res://Prefabs/score_position.tscn")
 
 var map_size: Vector2i
 var room_rect: Rect2i

@@ -284,6 +284,10 @@ func check_overlaps() -> void:
 # 		GameManager.inventory.slot_furniture(self)
 
 func get_placement_score() -> float:
+	if score_system == null:
+		push_warning("Furniture has no score system!")
+		return 0.0
+
 	var cell = GameManager.tileControl.local_to_map(
 		GameManager.tileControl.to_local(global_position)
 		)
@@ -293,4 +297,4 @@ func get_placement_score() -> float:
 	if score == INF: 
 		return 0.0
 	
-	return (score / score_system.initial_score) * 100.0
+	return score 

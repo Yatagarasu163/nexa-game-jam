@@ -20,6 +20,10 @@ font_size = 32
 font = ExtResource("4_jomqb")
 font_size = 32
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfehh"]
+atlas = ExtResource("3_4f4t2")
+region = Rect2(0, 64, 32, 16)
+
 [node name="FurnitureBar" type="Control" unique_id=1744388591]
 layout_mode = 3
 anchors_preset = 15
@@ -88,7 +92,7 @@ vertical_alignment = 1
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1173025152]
 offset_right = 1181.0
 offset_bottom = 678.0
-color = Color(0.029506557, 0.029506557, 0.029506557, 0.31764707)
+color = Color(0.03137255, 0.03137255, 0.03137255, 0.7607843)
 
 [node name="Label" type="Label" parent="CanvasLayer/ColorRect" unique_id=923629320]
 layout_mode = 0
@@ -121,7 +125,7 @@ flat = true
 layout_mode = 0
 offset_right = 187.0
 offset_bottom = 75.0
-texture = SubResource("AtlasTexture_11oyi")
+texture = SubResource("AtlasTexture_qfehh")
 
 [node name="Label" type="Label" parent="CanvasLayer/NextButton" unique_id=963372162]
 layout_mode = 0
