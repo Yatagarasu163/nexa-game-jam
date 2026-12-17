@@ -14,7 +14,7 @@ size = Vector2(32, 8)
 script = ExtResource("1_d206x")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=485679577]
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 texture = SubResource("AtlasTexture_w0u04")
 
 [node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=116621079]

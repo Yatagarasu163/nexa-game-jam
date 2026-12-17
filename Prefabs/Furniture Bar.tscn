@@ -29,10 +29,10 @@ script = ExtResource("1_65txg")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=461168492]
 offset_left = -1.0
-offset_top = 527.0
+offset_top = 557.0
 offset_right = 1159.0
 offset_bottom = 736.0
-color = Color(1, 1, 1, 0)
+color = Color(0.42595553, 0.42595553, 0.4259555, 1)
 
 [node name="Inventory" type="HBoxContainer" parent="CanvasLayer" unique_id=1202823774]
 z_index = 2
