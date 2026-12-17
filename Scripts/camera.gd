@@ -26,11 +26,13 @@ func _process(delta: float) -> void:
 	else:
 		offset = original_offset
 	
+	#movement(delta)
+
+func movement(delta: float):
 	var direction = Input.get_vector("Left", "Right", "Up", "Down")
 	if direction.length() > 0:
 		direction = direction.normalized()
 	position += direction * move_speed * delta
-
 
 func shake_camera() -> void:
 	shake_amount = max(shake_amount, shake_strength)
