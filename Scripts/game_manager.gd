@@ -22,6 +22,8 @@ var word_pools: Dictionary = {
 	"furniture": ["bed", "desk", "closet", "bookshelf"],
 	"direction": ["North", "South", "East", "West", "North East", "South East","North West", "South West"]
 }
+var picked_furniture: Array[String] = []
+var picked_directions: Array[String] = []
 enum FurnitureType {
 	BED,
 	TABLE,
@@ -33,6 +35,16 @@ enum Direction {
 	LEFT,
 	UP,
 	RIGHT
+}
+enum EightWind {
+	North,
+	South,
+	West,
+	East,
+	North_East,
+	South_East,
+	North_West,
+	South_West,
 }
 enum FurnitureState {
 	IN_INVENTORY,
@@ -60,8 +72,13 @@ var camera: Camera2D
 
 func _ready() -> void:
 	doors.clear()
-	for i in 5:
-		print(generate_rule())
+	start_items.clear()
+	picked_furniture.clear()
+	picked_directions.clear()
+	print(generate_rule())
+	print(picked_furniture)
+	print(picked_directions)
+	print(start_items)
 
 # Initialize furnitures once inventory has loaded everything
 func initialize() -> void:
@@ -80,8 +97,13 @@ func generate_rule() -> String:
 	for key in word_pools.keys():
 		var token := "{" + str(key) + "}"
 		if sentence.contains(token):
-			var pool: Array = word_pools[key]
-			sentence = sentence.replace(token, pool.pick_random())
+			var chosen: String = word_pools[key].pick_random()
+			sentence = sentence.replace(token, chosen)
+			if key == "furniture":
+				picked_furniture.append(chosen)
+				start_items.append(chosen)
+			elif key == "direction":
+				picked_directions.append(chosen)
 	return sentence
 
 func is_inventory_filled() -> bool:
