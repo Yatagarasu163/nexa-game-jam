@@ -30,6 +30,7 @@ func _ready() -> void:
 	GameManager.inventory = self
 	await get_tree().create_timer(3).timeout
 	GameManager.initialize()
+	global_position = GameManager.camera.global_position
 	await get_tree().create_timer(2).timeout
 	is_initialized = true
 
