@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://cler8n30bncry"]
 
 [ext_resource type="Script" uid="uid://dkr5qiwduyahi" path="res://Scripts/furniture_slot.gd" id="1_u1mhg"]
+[ext_resource type="Texture2D" uid="uid://chdlsskufdtru" path="res://Visuals/furnitures.png" id="2_20tnb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16hvj"]
+atlas = ExtResource("2_20tnb")
+region = Rect2(32, 80, 16, 16)
 
 [node name="Control" type="Control" unique_id=115646666]
 layout_mode = 3
@@ -9,3 +14,6 @@ size_flags_horizontal = 3
 script = ExtResource("1_u1mhg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1210999787]
+scale = Vector2(7, 7)
+texture = SubResource("AtlasTexture_16hvj")
+offset = Vector2(8, 8)

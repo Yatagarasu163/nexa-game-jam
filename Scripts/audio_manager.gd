@@ -6,11 +6,15 @@ var music_player: AudioStreamPlayer
 	preload("res://Audio/Sound Effects/Pickup.wav")
 ]
 @onready var sound_effect: Array = [
-	preload("res://Audio/Sound Effects/Pickup.wav")
+	preload("res://Audio/Sound Effects/Pickup.wav"),
+	preload("res://Audio/Sound Effects/Click.wav"),
+	preload("res://Audio/Sound Effects/Rotate.wav")
 ]
 
 enum SFX {
-	PICKUP
+	PICKUP,
+	CLICK,
+	ROTATE
 }
 
 func _ready() -> void:
@@ -23,7 +27,7 @@ func play_sfx(stream: SFX) -> void:
 
 	player.stream = sound_effect[stream] 
 	var base_pitch = player.pitch_scale
-	player.pitch_scale = randf_range(base_pitch - 0.05, base_pitch + 0.05)
+	player.pitch_scale = randf_range(base_pitch - 0.5, base_pitch + 0.5)
 	player.volume_db = 0.0
 	player.bus = "SFX"
 

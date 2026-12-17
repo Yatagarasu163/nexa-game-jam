@@ -2,6 +2,7 @@ extends Control
 
 @export var furniture_size: Vector2 = Vector2(128, 128)
 @export var slide_speed: float = 100
+@onready var sprite: Sprite2D = $Sprite2D
 
 var assigned_item: Node2D
 var loaded_item: bool = false
@@ -19,8 +20,8 @@ func _process(_delta: float) -> void:
 		if !reparented:
 			assigned_item.reparent(self, true)
 			assigned_item.start_swing()
-		if (assigned_item.global_position - (global_position + (size / 2))).length() > 5:
-			assigned_item.global_position = lerp(assigned_item.global_position, global_position + (size / 2), GameManager.SMOOTHING_FACTOR)
+		if (assigned_item.global_position - (global_position + ((sprite.texture.get_size() * sprite.scale) / 2))).length() > 1:
+			assigned_item.global_position = lerp(assigned_item.global_position, global_position + ((sprite.texture.get_size() * sprite.scale) / 2), GameManager.SMOOTHING_FACTOR)
 		else:
 			print("Name: ", name, ". Initialization complete!")
 			initialization_complete = true
@@ -42,7 +43,7 @@ func add_furniture(furniture: Node2D) -> bool:
 	if assigned_item == null:
 		furniture.rotate_tween(true)
 		assigned_item = furniture
-		target_position = global_position + (size / 2)
+		target_position = global_position + ((sprite.texture.get_size() * sprite.scale) / 2)
 		furniture.start_swing()
 		is_moving_item = true
 		return true

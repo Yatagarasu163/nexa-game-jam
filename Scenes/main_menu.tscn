@@ -5,8 +5,11 @@
 [ext_resource type="FontFile" uid="uid://hexk0uioiq4e" path="res://Visuals/Silkscreen-Regular.ttf" id="2_ce3w2"]
 [ext_resource type="Texture2D" uid="uid://ciwh2nv3jnpec" path="res://Visuals/Test.png" id="4_opfnp"]
 [ext_resource type="Script" uid="uid://b5ms1645lr16v" path="res://Scripts/tile_map_layer.gd" id="5_cp0ys"]
+[ext_resource type="PackedScene" uid="uid://br6pe71oegrb" path="res://Prefabs/Furniture/Door.tscn" id="5_trj04"]
+[ext_resource type="PackedScene" uid="uid://3gx3rkfap8u5" path="res://Prefabs/Furniture/Window.tscn" id="6_16hvj"]
 [ext_resource type="PackedScene" uid="uid://c3vm26ork37pe" path="res://Prefabs/Furniture/Bed.tscn" id="6_yhxw7"]
 [ext_resource type="Script" uid="uid://cjle3vy1gjbn0" path="res://Scripts/camera.gd" id="7_cp0ys"]
+[ext_resource type="Texture2D" uid="uid://chdlsskufdtru" path="res://Visuals/furnitures.png" id="8_16hvj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_trj04"]
 texture = ExtResource("1_28flt")
@@ -38,6 +41,10 @@ sources/1 = SubResource("TileSetAtlasSource_16hvj")
 font = ExtResource("2_ce3w2")
 font_size = 128
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_5k6b6"]
+atlas = ExtResource("8_16hvj")
+region = Rect2(0, 64, 32, 16)
+
 [sub_resource type="LabelSettings" id="LabelSettings_fg7ea"]
 font = ExtResource("2_ce3w2")
 font_size = 63
@@ -54,6 +61,8 @@ tile_set = SubResource("TileSet_vr1f0")
 rendering_quadrant_size = 32
 physics_quadrant_size = 32
 script = ExtResource("5_cp0ys")
+door_scene = ExtResource("5_trj04")
+window_scene = ExtResource("6_16hvj")
 
 [node name="World" type="Node2D" parent="." unique_id=805012018]
 
@@ -113,7 +122,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_28flt")
+texture = SubResource("AtlasTexture_5k6b6")
 expand_mode = 1
 
 [node name="Label" type="Label" parent="CanvasLayer2/Control/Start Button" unique_id=1377485562]
@@ -126,7 +135,6 @@ grow_vertical = 2
 text = "Start"
 label_settings = SubResource("LabelSettings_fg7ea")
 horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Quit Button" type="Button" parent="CanvasLayer2/Control" unique_id=93557049]
 custom_minimum_size = Vector2(350, 100)
@@ -153,7 +161,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_28flt")
+texture = SubResource("AtlasTexture_5k6b6")
 expand_mode = 1
 
 [node name="Label" type="Label" parent="CanvasLayer2/Control/Quit Button" unique_id=220499848]
@@ -166,7 +174,6 @@ grow_vertical = 2
 text = "Quit"
 label_settings = SubResource("LabelSettings_fg7ea")
 horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Furniture" parent="." unique_id=1107894232 instance=ExtResource("6_yhxw7")]
 position = Vector2(256, 123)
