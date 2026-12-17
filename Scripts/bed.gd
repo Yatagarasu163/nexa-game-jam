@@ -4,6 +4,9 @@ extends Node2D
 @onready var sprite: Sprite2D = $Pivot/Sprite2D
 @onready var raycast: RayCast2D = $Pivot/Sprite2D/RayCast2D
 @onready var area: Area2D = $Pivot/Sprite2D/Area2D
+@onready var tooltip_sprite: TextureRect = $Sprite2D2
+@onready var tooltip_label: Label = $Label
+
 
 @export var TileType: RoomTileControl.TileState
 
@@ -44,6 +47,8 @@ func _ready() -> void:
 	drag_layer = get_tree().current_scene.find_child("DragLayer")
 	area.mouse_entered.connect(_on_area_2d_mouse_entered)
 	area.mouse_exited.connect(_on_area_2d_mouse_exited)
+	tooltip_sprite.visible = false
+	tooltip_label.visible = false
 
 
 func _process(_delta: float) -> void:
@@ -52,6 +57,8 @@ func _process(_delta: float) -> void:
 func _on_area_2d_mouse_entered() -> void:
 	GameManager.touching_furniture += 1
 	previous_state = current_state
+	tooltip_sprite.visible = true
+	tooltip_label.visible = true
 	if is_in_world:
 		current_state = GameManager.FurnitureState.HOVERING_WORLD
 	else:
@@ -60,6 +67,8 @@ func _on_area_2d_mouse_entered() -> void:
 
 func _on_area_2d_mouse_exited() -> void:
 	GameManager.touching_furniture -= 1
+	tooltip_sprite.visible = false
+	tooltip_label.visible = false
 	if is_in_world:
 		current_state = GameManager.FurnitureState.IN_WORLD
 	else:

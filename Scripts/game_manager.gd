@@ -81,6 +81,7 @@ var camera: Camera2D
 
 var furniture_scores: Dictionary = {}
 var total_score: float = 0.0
+var can_quit: bool = false
 
 var requested_direction: GameManager.EightWind
 
@@ -91,6 +92,7 @@ func _ready() -> void:
 
 # Initialize furnitures once inventory has loaded everything
 func initialize() -> void:
+	doors.clear()
 	start_items.clear()
 	picked_furniture.clear()
 	picked_directions.clear()
@@ -133,18 +135,11 @@ func initialize() -> void:
 	inventory.initialize_slots(loaded_furnitures.size())
 	inventory.submit_button.visible = false
 
-
-
-	# for item in start_items:
-	# 	print("Item: ", item)
-	# 	var spawned_item = furniture_prefabs[item].instantiate()
-	# 	inventory.add_child.call_deferred(spawned_item)
-	# 	spawned_item.global_position = inventory.inventory.global_position + (Vector2.RIGHT * 10000)
-	# 	spawned_item.furniture_type = item
-	# 	loaded_furnitures.append(spawned_item)
-	# inventory_count = loaded_furnitures.size()
-	# inventory.initialize_slots(loaded_furnitures.size())
-	# inventory.submit_button.visible = false
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("Escape"):
+		if can_quit:
+			can_quit = false
+			get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 
 func get_direction_enum(direction: String) -> EightWind:
 	match direction:
@@ -198,3 +193,16 @@ func calculate_furniture_scores() -> void:
 
 		furniture_scores[furniture] = score
 		total_score += score * 100
+
+func reset_game() -> void:
+	loaded_furnitures.clear()
+	start_items.clear()
+	picked_furniture.clear()
+	picked_directions.clear()
+
+	furniture_scores.clear()
+	total_score = 0.0
+
+	inventory_count = 0
+	touching_furniture = 0
+	is_in_inventory_area = false

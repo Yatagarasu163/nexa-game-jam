@@ -17,6 +17,8 @@ var is_submit_button_pressed: bool = false
 var is_initialized: bool = false
 
 func _ready() -> void:
+	GameManager.reset_game()
+
 	complete_screen.visible = false
 	submit_button.visible = false
 	next_button.visible = false
@@ -120,13 +122,16 @@ func _on_submit_button_pressed() -> void:
 	var score = 0
 	inventory.visible = false
 	complete_screen.visible = true
+	AudioManager.sfx_scale = AudioManager.base_sfx_scale
 
-	for x in range(GameManager.total_score):
+	for x in range(GameManager.total_score + 1):
 		score = x
 		score_label.text = "Score: " + str(score)
 
-		if (GameManager.total_score - score) < 200:
-			await get_tree().create_timer(0.00001).timeout
+		if (GameManager.total_score - score) <= 100:
+			AudioManager.play_sfx(AudioManager.SFX.SCORE)
+			AudioManager.sfx_scale += x * 0.01
+			await get_tree().create_timer(0.001).timeout
 
 	summon_next_button = true
 

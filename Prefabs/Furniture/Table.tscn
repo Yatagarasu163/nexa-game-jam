@@ -1,16 +1,28 @@
 [gd_scene format=3 uid="uid://hkpyaxqvwghh"]
 
 [ext_resource type="Script" uid="uid://bqdh5ru8ejbdr" path="res://Scripts/bed.gd" id="1_i281v"]
+[ext_resource type="Texture2D" uid="uid://chdlsskufdtru" path="res://Visuals/furnitures.png" id="2_jq2d2"]
+[ext_resource type="FontFile" uid="uid://hexk0uioiq4e" path="res://Visuals/Silkscreen-Regular.ttf" id="3_l6xbw"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_i281v"]
 load_path = "res://.godot/imported/furnitures.png-bf80acdfe13ff6f43e1707b44ac77c62.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i281v"]
 atlas = SubResource("CompressedTexture2D_i281v")
-region = Rect2(16, -1, 16, 32)
+region = Rect2(64, 0, 16, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_665q1"]
 size = Vector2(16.000324, 31.99968)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jq2d2"]
+atlas = ExtResource("2_jq2d2")
+region = Rect2(0, 64, 32, 16)
+
+[sub_resource type="LabelSettings" id="LabelSettings_l6xbw"]
+font = ExtResource("3_l6xbw")
+font_size = 20
+outline_size = 10
+outline_color = Color(0.18359044, 0.18359044, 0.18359044, 1)
 
 [node name="Table" type="Node2D" unique_id=634666649 groups=["Furniture"]]
 script = ExtResource("1_i281v")
@@ -36,3 +48,21 @@ rotation = -1.5707964
 target_position = Vector2(0, 5000)
 collide_with_areas = true
 collide_with_bodies = false
+
+[node name="Sprite2D2" type="TextureRect" parent="." unique_id=1258097941]
+offset_left = 28.0
+offset_top = -110.0
+offset_right = 60.0
+offset_bottom = -94.0
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_jq2d2")
+
+[node name="Label" type="Label" parent="." unique_id=1221948381]
+offset_left = 29.0
+offset_top = -112.0
+offset_right = 123.0
+offset_bottom = -64.0
+text = "Table"
+label_settings = SubResource("LabelSettings_l6xbw")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -14,6 +14,7 @@ outline_color = Color(0.18359044, 0.18359044, 0.18359044, 1)
 script = ExtResource("1_ryj4e")
 character_sprite = NodePath("TextureRect")
 character_dialouge = NodePath("TextureRect/Label")
+typing_speed = 0.0
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1606454848]
 anchors_preset = 2

@@ -10,6 +10,11 @@ enum TileState {
 
 @onready var score_system_scene: PackedScene = preload("res://Prefabs/score_position.tscn")
 
+@export_group("GRID VISUALIZATION")
+@export var show_tile_grid: bool = true
+@export var grid_color: Color = Color(0.15, 0.15, 0.15, 0.5)
+@export var grid_width: float = 8.0
+
 var map_size: Vector2i
 var room_rect: Rect2i
 var occupied_tiles_array: Array = []
@@ -35,6 +40,37 @@ func _ready() -> void:
 	spawn_objects()
 	initialize_occupied_tiles()
 
+func _draw() -> void:
+	if not show_tile_grid:
+		return
+
+	var tile_size = Vector2(tile_set.tile_size)
+	var half_size = tile_size / 2.0
+
+	for y in range(map_size.y):
+		for x in range(map_size.x):
+			if occupied_tiles_array[y][x] != TileState.Floor:
+				continue
+
+			var cell = room_rect.position + Vector2i(x, y)
+			var center = map_to_local(cell)
+
+			# Check the tile to the right
+			if x + 1 < map_size.x:
+				if occupied_tiles_array[y][x + 1] == TileState.Floor:
+					var start = center + Vector2(half_size.x, -half_size.y)
+					var end = center + Vector2(half_size.x, half_size.y)
+
+					draw_line(start, end, grid_color, grid_width, true)
+
+			# Check the tile below
+			if y + 1 < map_size.y:
+				if occupied_tiles_array[y + 1][x] == TileState.Floor:
+					var start = center + Vector2(-half_size.x, half_size.y)
+					var end = center + Vector2(half_size.x, half_size.y)
+
+					draw_line(start, end, grid_color, grid_width, true)
+
 func initialize_occupied_tiles() -> void:
 	occupied_tiles_array.clear()
 
@@ -48,6 +84,8 @@ func initialize_occupied_tiles() -> void:
 		occupied_tiles_array.append(row)
 
 	initialize_directional_tiles()
+	queue_redraw()
+
 
 func get_matrix_tile(cell: Vector2i) -> TileState:
 	var matrix_position = cell - room_rect.position

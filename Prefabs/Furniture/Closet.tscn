@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b0c6g14y4ypc7"]
 
 [ext_resource type="Script" uid="uid://bqdh5ru8ejbdr" path="res://Scripts/bed.gd" id="1_0n0s0"]
+[ext_resource type="Texture2D" uid="uid://chdlsskufdtru" path="res://Visuals/furnitures.png" id="2_ytysu"]
+[ext_resource type="FontFile" uid="uid://hexk0uioiq4e" path="res://Visuals/Silkscreen-Regular.ttf" id="3_68q02"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1lj2j"]
 load_path = "res://.godot/imported/furnitures.png-bf80acdfe13ff6f43e1707b44ac77c62.ctex"
@@ -12,7 +14,16 @@ region = Rect2(32, 0, 16, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iagcf"]
 size = Vector2(16.000324, 16)
 
-[node name="Bookshelf" type="Node2D" unique_id=1691779762 groups=["Furniture"]]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytysu"]
+atlas = ExtResource("2_ytysu")
+region = Rect2(0, 64, 32, 16)
+
+[sub_resource type="LabelSettings" id="LabelSettings_68q02"]
+font = ExtResource("3_68q02")
+outline_size = 10
+outline_color = Color(0.18359044, 0.18359044, 0.18359044, 1)
+
+[node name="Closet" type="Node2D" unique_id=1691779762 groups=["Furniture"]]
 script = ExtResource("1_0n0s0")
 
 [node name="Pivot" type="Node2D" parent="." unique_id=3305651]
@@ -35,3 +46,21 @@ rotation = -1.5707964
 target_position = Vector2(0, 5000)
 collide_with_areas = true
 collide_with_bodies = false
+
+[node name="Sprite2D2" type="TextureRect" parent="." unique_id=74868742]
+offset_left = 23.0
+offset_top = -80.0
+offset_right = 55.0
+offset_bottom = -64.0
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_ytysu")
+
+[node name="Label" type="Label" parent="." unique_id=618225907]
+offset_left = 24.0
+offset_top = -82.0
+offset_right = 118.0
+offset_bottom = -34.0
+text = "Closet"
+label_settings = SubResource("LabelSettings_68q02")
+horizontal_alignment = 1
+vertical_alignment = 1

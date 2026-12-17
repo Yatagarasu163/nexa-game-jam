@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dckxo5ar4tvwp"
+path="res://.godot/imported/Score Up.wav-8889b4f16e9c37ccfd9661e96344e4bb.sample"
+
+[deps]
+
+source_file="res://Audio/Sound Effects/Score Up.wav"
+dest_files=["res://.godot/imported/Score Up.wav-8889b4f16e9c37ccfd9661e96344e4bb.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
