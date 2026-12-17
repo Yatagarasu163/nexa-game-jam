@@ -8,8 +8,9 @@
 [ext_resource type="Script" uid="uid://deedyrvsfqvop" path="res://Scripts/starter_node.gd" id="4_wkftn"]
 [ext_resource type="Script" uid="uid://b5ms1645lr16v" path="res://Scripts/tile_map_layer.gd" id="5_5rrr5"]
 [ext_resource type="Script" uid="uid://cjle3vy1gjbn0" path="res://Scripts/camera.gd" id="5_xylue"]
-[ext_resource type="PackedScene" uid="uid://br6pe71oegrb" path="res://Prefabs/Door.tscn" id="6_tj5wv"]
-[ext_resource type="PackedScene" uid="uid://3gx3rkfap8u5" path="res://Prefabs/Window.tscn" id="7_or7tv"]
+[ext_resource type="PackedScene" uid="uid://br6pe71oegrb" path="res://Prefabs/Furniture/Door.tscn" id="6_tj5wv"]
+[ext_resource type="PackedScene" uid="uid://3gx3rkfap8u5" path="res://Prefabs/Furniture/Window.tscn" id="7_or7tv"]
+[ext_resource type="PackedScene" uid="uid://dgjjjxl7t2p7q" path="res://Prefabs/UI.tscn" id="11_esopp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_133si"]
 texture = ExtResource("2_t7iv1")
@@ -89,6 +90,8 @@ position_smoothing_enabled = true
 position_smoothing_speed = 2.5
 script = ExtResource("5_xylue")
 shake_strength = 3.0
+
+[node name="CanvasLayer2" parent="Camera2D" unique_id=1574495495 instance=ExtResource("11_esopp")]
 
 [node name="FurnitureBar" parent="Camera2D" unique_id=1744388591 instance=ExtResource("1_wkftn")]
 z_index = 1

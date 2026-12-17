@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dgjjjxl7t2p7q"]
+
+[ext_resource type="Texture2D" uid="uid://bdsplcoe4ji0l" path="res://Visuals/Buff Miaw.png" id="1_b3bc3"]
+[ext_resource type="Script" uid="uid://d1kcvhqu6desy" path="res://Scripts/character_ui.gd" id="1_ryj4e"]
+[ext_resource type="FontFile" uid="uid://hexk0uioiq4e" path="res://Visuals/Silkscreen-Regular.ttf" id="3_u0s6x"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_op1xx"]
+font = ExtResource("3_u0s6x")
+font_size = 32
+outline_size = 15
+outline_color = Color(0.18359044, 0.18359044, 0.18359044, 1)
+
+[node name="Character UI" type="CanvasLayer" unique_id=1574495495 node_paths=PackedStringArray("character_sprite", "character_dialouge")]
+script = ExtResource("1_ryj4e")
+character_sprite = NodePath("TextureRect")
+character_dialouge = NodePath("TextureRect/Label")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1606454848]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -320.0
+offset_right = 320.0
+grow_vertical = 0
+texture = ExtResource("1_b3bc3")
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=1750704066]
+custom_maximum_size = Vector2(350, 350)
+layout_mode = 0
+offset_left = 15.0
+offset_top = -328.0
+offset_right = 365.0
+offset_bottom = -8.0
+text = "Blah Blah Blah "
+label_settings = SubResource("LabelSettings_op1xx")
+vertical_alignment = 2
+autowrap_mode = 3

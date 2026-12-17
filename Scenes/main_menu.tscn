@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://hexk0uioiq4e" path="res://Visuals/Silkscreen-Regular.ttf" id="2_ce3w2"]
 [ext_resource type="Texture2D" uid="uid://ciwh2nv3jnpec" path="res://Visuals/Test.png" id="4_opfnp"]
 [ext_resource type="Script" uid="uid://b5ms1645lr16v" path="res://Scripts/tile_map_layer.gd" id="5_cp0ys"]
-[ext_resource type="PackedScene" uid="uid://c3vm26ork37pe" path="res://Prefabs/Bed.tscn" id="6_yhxw7"]
+[ext_resource type="PackedScene" uid="uid://c3vm26ork37pe" path="res://Prefabs/Furniture/Bed.tscn" id="6_yhxw7"]
 [ext_resource type="Script" uid="uid://cjle3vy1gjbn0" path="res://Scripts/camera.gd" id="7_cp0ys"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_trj04"]
