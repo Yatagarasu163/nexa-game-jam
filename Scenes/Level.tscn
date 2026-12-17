@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://b5ms1645lr16v" path="res://Scripts/tile_map_layer.gd" id="5_5rrr5"]
 [ext_resource type="Script" uid="uid://cjle3vy1gjbn0" path="res://Scripts/camera.gd" id="5_xylue"]
 [ext_resource type="PackedScene" uid="uid://br6pe71oegrb" path="res://Prefabs/Door.tscn" id="6_tj5wv"]
+[ext_resource type="PackedScene" uid="uid://3gx3rkfap8u5" path="res://Prefabs/Window.tscn" id="7_or7tv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_133si"]
 texture = ExtResource("2_t7iv1")
@@ -37,9 +38,6 @@ sources/1 = SubResource("TileSetAtlasSource_esopp")
 
 [node name="Level" type="Node2D" unique_id=1655269256]
 
-[node name="FurnitureBar" parent="." unique_id=1744388591 instance=ExtResource("1_wkftn")]
-z_index = 1
-
 [node name="Score System" parent="." unique_id=1757557765 node_paths=PackedStringArray("tilemap") instance=ExtResource("1_bexhn")]
 position = Vector2(2, 0)
 tilemap = NodePath("../TileMapLayer")
@@ -47,17 +45,22 @@ tilemap = NodePath("../TileMapLayer")
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1429446354]
 position = Vector2(-65, -65)
 scale = Vector2(4, 4)
-tile_map_data = PackedByteArray("AAABAAEAAQAAAAAAAAABAAIAAQAAAAAAAAABAAMAAQAAAAAAAAABAAQAAQAAAAAAAAACAAEAAQAAAAAAAAACAAIAAQAAAAAAAAACAAMAAQAAAAAAAAACAAQAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAADAAMAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAAEAAMAAQAAAAAAAAAEAAQAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAQAAQAAAAAAAAAGAAEAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAGAAQAAQAAAAAAAAAHAAEAAQAAAAAAAAAHAAIAAQAAAAAAAAAHAAMAAQAAAAAAAAAHAAQAAQAAAAAAAAAIAAEAAQAAAAAAAAAIAAIAAQAAAAAAAAAIAAMAAQAAAAAAAAAIAAQAAQAAAAAAAAABAAAAAQAAAAMAAAACAAAAAQAAAAMAAAADAAAAAQAAAAMAAAAEAAAAAQAAAAMAAAAFAAAAAQAAAAMAAAAGAAAAAQAAAAMAAAAHAAAAAQAAAAMAAAAIAAAAAQAAAAMAAAA=")
+tile_map_data = PackedByteArray("AAABAAEAAQAAAAAAAAABAAIAAQAAAAAAAAABAAMAAQAAAAAAAAABAAQAAQAAAAAAAAACAAEAAQAAAAAAAAACAAIAAQAAAAAAAAACAAMAAQAAAAAAAAACAAQAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAADAAMAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAAEAAMAAQAAAAAAAAAEAAQAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAQAAQAAAAAAAAAGAAEAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAGAAQAAQAAAAAAAAAHAAEAAQAAAAAAAAAHAAIAAQAAAAAAAAAHAAMAAQAAAAAAAAAHAAQAAQAAAAAAAAAIAAEAAQAAAAAAAAAIAAIAAQAAAAAAAAAIAAMAAQAAAAAAAAAIAAQAAQAAAAAAAAABAAAAAQAAAAMAAAACAAAAAQAAAAMAAAADAAAAAQAAAAMAAAAEAAAAAQAAAAMAAAAFAAAAAQAAAAMAAAAGAAAAAQAAAAMAAAAHAAAAAQAAAAMAAAAIAAAAAQAAAAMAAAAAAAAAAQAAAAIAAAAJAAAAAQAAAAIAAAAJAAEAAQAAAAIAAAAJAAIAAQAAAAIAAAAJAAMAAQAAAAIAAAAJAAQAAQAAAAIAAAAAAAEAAQAAAAIAAAAAAAIAAQAAAAIAAAAAAAMAAQAAAAIAAAAAAAQAAQAAAAIAAAA=")
 tile_set = SubResource("TileSet_jqmmp")
 rendering_quadrant_size = 32
 physics_quadrant_size = 32
 script = ExtResource("5_5rrr5")
+door_scene = ExtResource("6_tj5wv")
+window_scene = ExtResource("7_or7tv")
 
 [node name="World" type="Node2D" parent="." unique_id=911195974]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1197583907]
 
 [node name="DragLayer" type="Node2D" parent="CanvasLayer" unique_id=2002696825 groups=["Drag Layer"]]
+
+[node name="FurnitureBar" parent="CanvasLayer" unique_id=1744388591 instance=ExtResource("1_wkftn")]
+z_index = 1
 
 [node name="Starter Node" type="Node2D" parent="." unique_id=1465509110]
 script = ExtResource("4_wkftn")
@@ -67,6 +70,3 @@ start_items = Array[int]([0, 0, 0, 0, 0])
 anchor_mode = 0
 script = ExtResource("5_xylue")
 shake_strength = 3.0
-
-[node name="Door" parent="." unique_id=712879527 instance=ExtResource("6_tj5wv")]
-position = Vector2(100, 98)

@@ -17,7 +17,6 @@ func _process(delta: float) -> void:
 			randf_range(-shake_amount, shake_amount),
 			randf_range(-shake_amount, shake_amount)
 		)
-
 		shake_amount = move_toward(
 			shake_amount, 
 			0.0, 
