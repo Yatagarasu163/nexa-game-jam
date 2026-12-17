@@ -7,6 +7,7 @@ extends Node2D
 @onready var tooltip_sprite: TextureRect = $Sprite2D2
 @onready var tooltip_label: Label = $Label
 
+@onready var particles:= $GPUParticles2D
 
 @export var TileType: RoomTileControl.TileState
 

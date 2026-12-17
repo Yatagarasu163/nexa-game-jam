@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://c3vm26ork37pe"]
+
+[ext_resource type="Script" uid="uid://bqdh5ru8ejbdr" path="res://Scripts/bed.gd" id="1_5f365"]
+[ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://Visuals/icon.svg" id="2_catgl"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kmatr"]
+particle_flag_disable_z = true
+angle_min = 1.0728835e-05
+angle_max = 720.0
+inherit_velocity_ratio = 1.0
+direction = Vector3(1, 10, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+angular_velocity_min = -720.0
+angular_velocity_max = 719.99994
+radial_velocity_min = 199.99997
+radial_velocity_max = 499.99997
+radial_accel_min = -100.0
+radial_accel_max = 99.99999
+tangential_accel_min = -100.0
+tangential_accel_max = 99.99999
+scale_max = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jqmmp"]
+size = Vector2(128, 128)
+
+[node name="Furniture" type="Node2D" unique_id=1107894232 groups=["Furniture"]]
+script = ExtResource("1_5f365")
+SMOOTHING_FACTOR = 0.09
+swing_angle = 15.0
+swing_duration = 0.2
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=841804661]
+emitting = false
+amount = 5
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_kmatr")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=145021014]
+position = Vector2(0, -53)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=1943461543]
+position = Vector2(0, 53)
+rotation = -0.00032437386
+texture = ExtResource("2_catgl")
+
+[node name="Area2D" type="Area2D" parent="Pivot/Sprite2D" unique_id=45296329]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Sprite2D/Area2D" unique_id=1345548043]
+shape = SubResource("RectangleShape2D_jqmmp")
+
+[connection signal="area_entered" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="mouse_entered" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Pivot/Sprite2D/Area2D" to="." method="_on_area_2d_mouse_exited"]
