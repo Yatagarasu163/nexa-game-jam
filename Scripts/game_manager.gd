@@ -83,6 +83,7 @@ var camera: Camera2D
 
 var furniture_scores: Dictionary = {}
 var total_score: float = 0.0
+var base_total_score: float = 0.0
 var can_quit: bool = false
 
 var requested_direction: GameManager.EightWind
@@ -99,9 +100,11 @@ func initialize() -> void:
 	picked_furniture.clear()
 	picked_directions.clear()
 
-	for i  in randi_range(1, 5):
+	for i in randi_range(1, 5):
 		generate_rule()
+
 	rules_updated.emit()
+
 	for i in range(start_items.size()):
 		var item = start_items[i]
 		var direction = get_direction_enum(picked_directions[i])
@@ -117,22 +120,31 @@ func initialize() -> void:
 
 		var target_cell = tileControl.get_quadrant_target(direction)
 
+		# Try another direction if the requested one has no valid tiles.
 		if target_cell == Vector2i(-1, -1):
 			print("No valid target for direction: ", direction)
-		else:
-			print("Target cell: ", target_cell)
 
-		if target_cell != Vector2i(-1, -1):
-			score_system.position = tileControl.map_to_local(target_cell)
-			tileControl.add_child(score_system)
+			var fallback = tileControl.get_random_valid_target()
 
-			spawned_item.score_system = score_system
-			spawned_item.requested_direction = direction 
-		else:
-			push_warning("Could not create score system for: " + str(direction))
+			if fallback.is_empty():
+				push_error("No valid floor tiles available!")
+				score_system.free()
+				continue
+
+			direction = fallback["direction"]
+			target_cell = fallback["target_cell"]
+
+			print("Fallback direction: ", direction)
+
+		# Initialize score system.
+		score_system.position = tileControl.map_to_local(target_cell)
+		tileControl.add_child(score_system)
+
+		spawned_item.score_system = score_system
+		spawned_item.requested_direction = direction
 
 		loaded_furnitures.append(spawned_item)
-	
+
 	inventory_count = loaded_furnitures.size()
 	inventory.initialize_slots(loaded_furnitures.size())
 	inventory.submit_button.visible = false
@@ -196,6 +208,7 @@ func calculate_furniture_scores() -> void:
 		var score = furniture.get_placement_score()
 
 		furniture_scores[furniture] = score
+		base_total_score += 100 * 100
 		total_score += score * 100
 
 func reset_game() -> void:
@@ -203,10 +216,13 @@ func reset_game() -> void:
 	start_items.clear()
 	picked_furniture.clear()
 	picked_directions.clear()
+	generated_rules.clear()
 
 	furniture_scores.clear()
 	total_score = 0.0
+	base_total_score = 0.0
 
 	inventory_count = 0
 	touching_furniture = 0
 	is_in_inventory_area = false
+

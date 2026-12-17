@@ -5,7 +5,7 @@ extends Node2D
 
 @export_group("SCORING PARAMETERS")
 @export var initial_score: int = 100
-@export var score_decay: int = 10
+@export var score_decay: int = 30
 
 var score_field: Dictionary = {}
 

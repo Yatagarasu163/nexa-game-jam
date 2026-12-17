@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dgjjjxl7t2p7q" path="res://Prefabs/UI.tscn" id="11_esopp"]
 [ext_resource type="PackedScene" uid="uid://ujyxrmq7b5a0" path="res://Prefabs/Furniture/Uninteractable Furniture/rule_background.tscn" id="13_bktio"]
 [ext_resource type="Script" uid="uid://c71ayqbaxe1hs" path="res://Scripts/rule.gd" id="14_nrlyp"]
+[ext_resource type="FontFile" uid="uid://hexk0uioiq4e" path="res://Visuals/Silkscreen-Regular.ttf" id="15_nrlyp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_133si"]
 texture = ExtResource("2_t7iv1")
@@ -110,6 +111,11 @@ sources/1 = SubResource("TileSetAtlasSource_esopp")
 sources/3 = SubResource("TileSetAtlasSource_fhlu0")
 sources/2 = SubResource("TileSetAtlasSource_bktio")
 
+[sub_resource type="LabelSettings" id="LabelSettings_xdau0"]
+font = ExtResource("15_nrlyp")
+font_size = 8
+font_color = Color(0, 0, 0, 1)
+
 [node name="Level" type="Node2D" unique_id=1655269256]
 
 [node name="Score System" parent="." unique_id=1757557765 node_paths=PackedStringArray("tilemap") instance=ExtResource("1_bexhn")]
@@ -166,4 +172,5 @@ offset_top = -145.0
 offset_right = 65.0
 offset_bottom = 145.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+label_settings = SubResource("LabelSettings_xdau0")
 autowrap_mode = 2

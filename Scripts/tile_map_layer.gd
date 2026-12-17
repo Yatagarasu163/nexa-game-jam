@@ -232,3 +232,21 @@ func CheckWall(coords: Vector2i) -> TileState:
 		return TileState.Wall
 	else:
 		return TileState.Floor
+
+func get_random_valid_target() -> Dictionary:
+	var valid_directions: Array = []
+
+	for direction in directional_tiles.keys():
+		if not directional_tiles[direction].is_empty():
+			valid_directions.append(direction)
+
+	if valid_directions.is_empty():
+		return {}
+
+	var direction = valid_directions.pick_random()
+	var target_cell = get_quadrant_target(direction)
+
+	return {
+		"direction": direction,
+		"target_cell": target_cell
+}
