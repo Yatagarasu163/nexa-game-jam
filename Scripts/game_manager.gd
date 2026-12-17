@@ -10,6 +10,18 @@ var furniture_prefabs = [
 	preload("res://Prefabs/Bed.tscn")
 ]
 var loaded_furnitures: Array = []
+var templates: Array[String] = [
+	"My {family member} told me that putting my {furniture} in the {direction} brings me luck.",
+	"I want my {furniture} in the {direction}.",
+	"I would like the {furniture} to be in the {direction}",
+	"The {furniture} should be in the {direction}",
+	"The {direction} seems like a good spot to place the {furniture}"
+]
+var word_pools: Dictionary = {
+	"family member": ["father", "mother", "grandmother", "grandfather", "aunt", "uncle"],
+	"furniture": ["bed", "desk", "closet", "bookshelf"],
+	"direction": ["North", "South", "East", "West", "North East", "South East","North West", "South West"]
+}
 enum FurnitureType {
 	BED,
 	TABLE,
@@ -46,6 +58,8 @@ var camera: Camera2D
 
 func _ready() -> void:
 	doors.clear()
+	for i in 5:
+		print(generate_rule())
 
 # Initialize furnitures once inventory has loaded everything
 func initialize() -> void:
@@ -56,7 +70,15 @@ func initialize() -> void:
 		loaded_furnitures.append(spawned_item)
 	inventory_count = loaded_furnitures.size()
 	inventory.initialize_slots(loaded_furnitures.size())
-
+	
+func generate_rule() -> String:
+	var sentence: String = templates.pick_random()
+	for key in word_pools.keys():
+		var token := "{" + str(key) + "}"
+		if sentence.contains(token):
+			var pool: Array = word_pools[key]
+			sentence = sentence.replace(token, pool.pick_random())
+	return sentence
 
 func _process(_delta: float) -> void:
 	if Input.is_key_pressed(KEY_SPACE):
