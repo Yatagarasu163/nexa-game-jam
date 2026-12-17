@@ -7,7 +7,8 @@ var inventory: Control
 var tileControl: RoomTileControl
 var start_items: Array = [FurnitureType.BED, FurnitureType.BED, FurnitureType.BED]
 var furniture_prefabs = [
-	preload("res://Prefabs/Bed.tscn")
+	preload("res://Prefabs/Furniture/Bed.tscn"),
+	preload("res://Prefabs/Furniture/Table.tscn")
 ]
 var loaded_furnitures: Array = []
 var templates: Array[String] = [
@@ -25,7 +26,7 @@ var word_pools: Dictionary = {
 enum FurnitureType {
 	BED,
 	TABLE,
-	CHAIR,
+	BOOKSHELF,
 	CLOSET
 }
 enum Direction {

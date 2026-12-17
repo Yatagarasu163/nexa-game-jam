@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://6d4a3lroacxa"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v4hyq"]
+load_path = "res://.godot/imported/furnitures.png-bf80acdfe13ff6f43e1707b44ac77c62.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0u04"]
+atlas = SubResource("CompressedTexture2D_v4hyq")
+region = Rect2(64, 32, 32, 32)
+
+[node name="Carpet" type="Node2D" unique_id=712879527]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=485679577]
+texture = SubResource("AtlasTexture_w0u04")

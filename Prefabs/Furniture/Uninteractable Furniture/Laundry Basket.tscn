@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cq1uug4pq18oq"]
+
+[ext_resource type="Script" uid="uid://bm86en5dkyywc" path="res://Scripts/uninteractable_furniture.gd" id="1_8wkos"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v4hyq"]
+load_path = "res://.godot/imported/furnitures.png-bf80acdfe13ff6f43e1707b44ac77c62.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0u04"]
+atlas = SubResource("CompressedTexture2D_v4hyq")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11oyi"]
+size = Vector2(16, 16)
+
+[node name="Laundry Basket" type="Node2D" unique_id=712879527]
+script = ExtResource("1_8wkos")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=485679577]
+texture = SubResource("AtlasTexture_w0u04")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=116621079]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=1898779603]
+shape = SubResource("RectangleShape2D_11oyi")
+
+[connection signal="mouse_entered" from="Sprite2D/Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Sprite2D/Area2D" to="." method="_on_area_2d_mouse_exited"]

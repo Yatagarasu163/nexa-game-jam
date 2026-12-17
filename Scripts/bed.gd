@@ -169,6 +169,7 @@ func check_direction() -> void:
 func check_interaction(_delta: float) -> void:
 	if is_interactable: 
 		if Input.is_action_just_pressed("Click"):
+			AudioManager.play_sfx(AudioManager.SFX.PICKUP)
 			if position_tween:
 				position_tween.kill()
 			is_picked_up = true
@@ -186,6 +187,7 @@ func check_interaction(_delta: float) -> void:
 			rotate_tween(false)
 			check_overlaps()
 	if Input.is_action_just_released("Click") and is_picked_up:
+		AudioManager.play_sfx(AudioManager.SFX.PICKUP)
 		if global_position != previous_position:
 			global_position = lerp(global_position , get_global_mouse_position(), SMOOTHING_FACTOR)
 		
@@ -242,6 +244,7 @@ func place_at(target_position: Vector2):
 	stop_swing()
 
 func check_overlaps() -> void:
+
 	var overlapping_areas = area.get_overlapping_areas()
 	var collider = null
 	if overlapping_areas.size() > 0:
@@ -257,15 +260,18 @@ func check_overlaps() -> void:
 			current_state = GameManager.FurnitureState.IN_INVENTORY
 			GameManager.inventory.slot_furniture(self)
 
-func on_area_2d_area_entered(collision: Area2D) -> void:
-	var collider = collision
+# func on_area_2d_area_entered(collision: Area2D) -> void:
+# 	var collider = collision
 	
-	while collider != null and !collider.is_in_group("Furniture"):
-		collider = collider.get_parent()
+# 	if is_picked_up:
+# 		return
 
-	if collider != null and !is_picked_up and is_in_world:
-		is_interactable = false
-		is_picked_up = false
-		is_in_world = false
-		current_state = GameManager.FurnitureState.IN_INVENTORY
-		GameManager.inventory.slot_furniture(self)
+# 	while collider != null and !collider.is_in_group("Furniture"):
+# 		collider = collider.get_parent()
+
+# 	if collider != null and !is_picked_up and collider.is_in_world and is_in_world:
+# 		is_interactable = false
+# 		is_picked_up = false
+# 		is_in_world = false
+# 		current_state = GameManager.FurnitureState.IN_INVENTORY
+# 		GameManager.inventory.slot_furniture(self)

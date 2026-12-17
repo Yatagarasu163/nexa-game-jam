@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://hkpyaxqvwghh"]
+
+[ext_resource type="Script" uid="uid://bqdh5ru8ejbdr" path="res://Scripts/bed.gd" id="1_i281v"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_i281v"]
+load_path = "res://.godot/imported/furnitures.png-bf80acdfe13ff6f43e1707b44ac77c62.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i281v"]
+atlas = SubResource("CompressedTexture2D_i281v")
+region = Rect2(16, -1, 16, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_665q1"]
+size = Vector2(16.000324, 31.99968)
+
+[node name="Table" type="Node2D" unique_id=634666649 groups=["Furniture"]]
+script = ExtResource("1_i281v")
+furniture_type = 1
+
+[node name="Pivot" type="Node2D" parent="." unique_id=1538344907]
+position = Vector2(0, -53)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=2100401866]
+position = Vector2(0, 53)
+rotation = -0.00032437386
+scale = Vector2(7, 7)
+texture = SubResource("AtlasTexture_i281v")
+
+[node name="Area2D" type="Area2D" parent="Pivot/Sprite2D" unique_id=1574696714]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Sprite2D/Area2D" unique_id=488269493]
+position = Vector2(0.00048637352, -0.00016387423)
+shape = SubResource("RectangleShape2D_665q1")
+
+[node name="RayCast2D" type="RayCast2D" parent="Pivot/Sprite2D" unique_id=265565842]
+rotation = -1.5707964
+target_position = Vector2(0, 5000)
+collide_with_areas = true
+collide_with_bodies = false
