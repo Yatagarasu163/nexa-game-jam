@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://Visuals/icon.svg" id="1_28flt"]
 [ext_resource type="FontFile" uid="uid://hexk0uioiq4e" path="res://Visuals/Silkscreen-Regular.ttf" id="2_ce3w2"]
 [ext_resource type="Texture2D" uid="uid://ciwh2nv3jnpec" path="res://Visuals/Test.png" id="4_opfnp"]
+[ext_resource type="Texture2D" uid="uid://bb7r0lqystbsb" path="res://Visuals/Tileset_Test.png" id="4_t1dhk"]
+[ext_resource type="Texture2D" uid="uid://d2or7gv6ewuya" path="res://Visuals/Wooden House.png" id="5_5egv6"]
 [ext_resource type="Script" uid="uid://b5ms1645lr16v" path="res://Scripts/tile_map_layer.gd" id="5_cp0ys"]
 [ext_resource type="PackedScene" uid="uid://br6pe71oegrb" path="res://Prefabs/Furniture/Door.tscn" id="5_trj04"]
 [ext_resource type="PackedScene" uid="uid://3gx3rkfap8u5" path="res://Prefabs/Furniture/Window.tscn" id="6_16hvj"]
@@ -11,7 +13,7 @@
 [ext_resource type="Script" uid="uid://cjle3vy1gjbn0" path="res://Scripts/camera.gd" id="7_cp0ys"]
 [ext_resource type="Texture2D" uid="uid://chdlsskufdtru" path="res://Visuals/furnitures.png" id="8_16hvj"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_trj04"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vtepg"]
 texture = ExtResource("1_28flt")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
@@ -19,7 +21,7 @@ texture_region_size = Vector2i(64, 64)
 0:1/0 = 0
 1:1/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_16hvj"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8dnnj"]
 texture = ExtResource("4_opfnp")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -30,16 +32,87 @@ texture_region_size = Vector2i(32, 32)
 0:3/0 = 0
 0:3/0/custom_data_0 = true
 
-[sub_resource type="TileSet" id="TileSet_vr1f0"]
-tile_size = Vector2i(32, 32)
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m3bi6"]
+texture = ExtResource("4_t1dhk")
+0:0/0 = 0
+0:0/0/custom_data_0 = true
+1:0/0 = 0
+1:0/0/custom_data_0 = true
+2:0/0 = 0
+2:0/0/custom_data_0 = true
+3:0/0 = 0
+3:0/0/custom_data_0 = true
+4:0/0 = 0
+4:0/0/custom_data_0 = true
+0:1/0 = 0
+0:1/0/custom_data_0 = true
+1:1/0 = 0
+2:1/0 = 0
+2:1/0/custom_data_0 = true
+3:1/0 = 0
+3:1/0/custom_data_0 = true
+4:1/0 = 0
+4:1/0/custom_data_0 = true
+0:2/0 = 0
+0:2/0/custom_data_0 = true
+1:2/0 = 0
+1:2/0/custom_data_0 = true
+2:2/0 = 0
+2:2/0/custom_data_0 = true
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wyh8j"]
+texture = ExtResource("5_5egv6")
+0:1/0 = 0
+0:1/0/custom_data_0 = true
+1:1/0 = 0
+1:1/0/custom_data_0 = true
+2:1/0 = 0
+2:1/0/custom_data_0 = true
+2:2/0 = 0
+2:2/0/custom_data_0 = true
+2:3/0 = 0
+2:3/0/custom_data_0 = true
+1:3/0 = 0
+1:3/0/custom_data_0 = true
+0:3/0 = 0
+0:3/0/custom_data_0 = true
+0:2/0 = 0
+0:2/0/custom_data_0 = true
+1:2/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ujyyl"]
 custom_data_layer_0/name = "IsWall"
 custom_data_layer_0/type = 1
-sources/0 = SubResource("TileSetAtlasSource_trj04")
-sources/1 = SubResource("TileSetAtlasSource_16hvj")
+sources/0 = SubResource("TileSetAtlasSource_vtepg")
+sources/1 = SubResource("TileSetAtlasSource_8dnnj")
+sources/3 = SubResource("TileSetAtlasSource_wyh8j")
+sources/2 = SubResource("TileSetAtlasSource_m3bi6")
 
 [sub_resource type="LabelSettings" id="LabelSettings_op1xx"]
 font = ExtResource("2_ce3w2")
 font_size = 128
+outline_size = 25
+outline_color = Color(0.5882353, 0.25882354, 0.3254902, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5k6b6"]
 atlas = ExtResource("8_16hvj")
@@ -53,13 +126,17 @@ font_size = 63
 script = ExtResource("1_1ehe0")
 items = [NodePath("CanvasLayer2/Control/Label"), NodePath("CanvasLayer2/Control/Start Button"), NodePath("CanvasLayer2/Control/Quit Button")]
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1875251385]
+[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=429377027]
 position = Vector2(-65, -65)
-scale = Vector2(4, 4)
-tile_map_data = PackedByteArray("AAABAAEAAQAAAAAAAAABAAIAAQAAAAAAAAABAAMAAQAAAAAAAAABAAQAAQAAAAAAAAACAAEAAQAAAAAAAAACAAIAAQAAAAAAAAACAAMAAQAAAAAAAAACAAQAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAADAAMAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAAEAAMAAQAAAAAAAAAEAAQAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAQAAQAAAAAAAAAGAAEAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAGAAQAAQAAAAAAAAAHAAEAAQAAAAAAAAAHAAIAAQAAAAAAAAAHAAMAAQAAAAAAAAAHAAQAAQAAAAAAAAAIAAEAAQAAAAAAAAAIAAIAAQAAAAAAAAAIAAMAAQAAAAAAAAAIAAQAAQAAAAAAAAABAAAAAQAAAAMAAAACAAAAAQAAAAMAAAADAAAAAQAAAAMAAAAEAAAAAQAAAAMAAAAFAAAAAQAAAAMAAAAGAAAAAQAAAAMAAAAHAAAAAQAAAAMAAAAIAAAAAQAAAAMAAAA=")
-tile_set = SubResource("TileSet_vr1f0")
-rendering_quadrant_size = 32
-physics_quadrant_size = 32
+scale = Vector2(8, 8)
+tile_map_data = PackedByteArray("AAABAAEAAgABAAQAAAACAAEAAgABAAQAAAADAAEAAgABAAQAAAAEAAEAAgABAAQAAAAFAAEAAgABAAQAAAAGAAEAAgABAAQAAAAHAAEAAgABAAQAAAAIAAEAAgABAAQAAAAIAAMAAgABAAQAAAAIAAIAAgABAAQAAAABAAIAAgABAAQAAAABAAMAAgABAAQAAAADAAMAAgABAAQAAAADAAIAAgABAAQAAAACAAIAAgABAAQAAAACAAMAAgABAAQAAAAEAAMAAgABAAQAAAAEAAIAAgABAAQAAAAFAAIAAgABAAQAAAAFAAMAAgABAAQAAAAGAAMAAgABAAQAAAAGAAIAAgABAAQAAAAHAAIAAgABAAQAAAAHAAMAAgABAAQAAAACAAAAAgABAAQAAAADAAAAAgABAAQAAAAEAAAAAgABAAQAAAAFAAAAAgABAAQAAAAGAAAAAgABAAQAAAAHAAAAAgABAAQAAAAIAAAAAgABAAQAAAABAAAAAgABAAQAAAABAAQAAgABAAQAAAACAAQAAgABAAQAAAADAAQAAgABAAQAAAAEAAQAAgABAAQAAAAFAAQAAgABAAQAAAAGAAQAAgABAAQAAAAHAAQAAgABAAQAAAAIAAQAAgABAAQAAAA=")
+tile_set = SubResource("TileSet_ujyyl")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1866382397]
+position = Vector2(-65, -65)
+scale = Vector2(8, 8)
+tile_map_data = PackedByteArray("AAABAAEAAgAAAAEAAAACAAEAAgABAAQAAAADAAEAAgABAAQAAAAEAAEAAgABAAQAAAAFAAEAAgABAAQAAAAGAAEAAgABAAQAAAAHAAEAAgABAAQAAAAIAAEAAgACAAEAAAAIAAMAAgACAAEAAAAIAAIAAgACAAEAAAABAAIAAgAAAAEAAAABAAMAAgAAAAEAAAADAAMAAgABAAQAAAADAAIAAgABAAQAAAACAAIAAgABAAQAAAACAAMAAgABAAQAAAAEAAMAAgABAAQAAAAEAAIAAgABAAQAAAAFAAIAAgABAAQAAAAFAAMAAgABAAQAAAAGAAMAAgABAAQAAAAGAAIAAgABAAQAAAAHAAIAAgABAAQAAAAHAAMAAgABAAQAAAACAAAAAgABAAAAAAADAAAAAgABAAAAAAAEAAAAAgABAAAAAAAFAAAAAgABAAAAAAAGAAAAAgABAAAAAAAHAAAAAgABAAAAAAAIAAAAAgACAAAAAAABAAAAAgAAAAAAAAABAAQAAgAAAAIAAAACAAQAAgABAAIAAAADAAQAAgABAAIAAAAEAAQAAgABAAIAAAAFAAQAAgABAAIAAAAGAAQAAgABAAIAAAAHAAQAAgABAAIAAAAIAAQAAgACAAIAAAA=")
+tile_set = SubResource("TileSet_ujyyl")
 script = ExtResource("5_cp0ys")
 door_scene = ExtResource("5_trj04")
 window_scene = ExtResource("6_16hvj")
@@ -182,6 +259,7 @@ position = Vector2(256, 123)
 position = Vector2(897, 386)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1365245750]
+position = Vector2(2, -65)
 anchor_mode = 0
 script = ExtResource("7_cp0ys")
 shake_strength = 3.0

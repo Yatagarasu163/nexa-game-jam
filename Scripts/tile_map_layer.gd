@@ -61,11 +61,11 @@ func spawn_objects():
 		object.rotation = 0
 		match GetSide(cell):
 			GameManager.Direction.RIGHT:
-				object.rotate(deg_to_rad(90))
+				object.rotation = deg_to_rad(90)
 			GameManager.Direction.LEFT:
-				object.rotate(deg_to_rad(270))
+				object.rotation = deg_to_rad(270)
 			GameManager.Direction.DOWN:
-				object.rotate(deg_to_rad(180))
+				object.rotation = deg_to_rad(180)
 		
 		add_child(object)
 		object.global_position = world_pos

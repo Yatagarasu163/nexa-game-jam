@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Nexa Game Jam"
-run/main_scene="uid://0v8b4dnkkpka"
+run/main_scene="uid://bcqu0flmc03n5"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://Visuals/icon.svg"
 
