@@ -1,7 +1,7 @@
 extends Control
 
 @onready var inventory: HBoxContainer = $CanvasLayer/Inventory
-@onready var rect: ColorRect = $CanvasLayer/ColorRect
+@onready var rect: = $CanvasLayer/NinePatchRect
 @onready var inventory_slot: PackedScene = preload("res://Prefabs/Inventory Slot.tscn")
 @onready var submit_button: Button = $CanvasLayer/Button
 @onready var next_button: Button = $CanvasLayer/NextButton

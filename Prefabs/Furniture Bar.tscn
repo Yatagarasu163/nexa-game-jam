@@ -4,12 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://chdlsskufdtru" path="res://Visuals/furnitures.png" id="3_4f4t2"]
 [ext_resource type="FontFile" uid="uid://hexk0uioiq4e" path="res://Visuals/Silkscreen-Regular.ttf" id="4_jomqb"]
 
-[sub_resource type="Theme" id="Theme_7dnkp"]
-default_base_scale = 1.0
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_11oyi"]
 atlas = ExtResource("3_4f4t2")
 region = Rect2(0, 64, 32, 16)
+
+[sub_resource type="Theme" id="Theme_7dnkp"]
+default_base_scale = 1.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_11oyi"]
 line_spacing = 0.0
@@ -27,12 +27,22 @@ script = ExtResource("1_65txg")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1081391920]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=461168492]
-offset_left = -1.0
-offset_top = 557.0
-offset_right = 1159.0
-offset_bottom = 736.0
-color = Color(0.42595553, 0.42595553, 0.4259555, 1)
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer" unique_id=152059114]
+custom_minimum_size = Vector2(140, 15)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = -126.0
+offset_right = 155.0
+offset_bottom = -111.0
+grow_vertical = 0
+scale = Vector2(8, 8)
+texture = SubResource("AtlasTexture_11oyi")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 4
+patch_margin_bottom = 4
 
 [node name="Inventory" type="HBoxContainer" parent="CanvasLayer" unique_id=1202823774]
 z_index = 2
@@ -42,7 +52,7 @@ clip_contents = true
 offset_left = 183.0
 offset_top = 529.0
 offset_right = 883.0
-offset_bottom = 605.0
+offset_bottom = 645.0
 theme = SubResource("Theme_7dnkp")
 theme_override_constants/separation = 20
 alignment = 1
@@ -90,7 +100,5 @@ label_settings = SubResource("LabelSettings_11oyi")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="mouse_entered" from="CanvasLayer/ColorRect" to="." method="_on_mouse_enter"]
-[connection signal="mouse_exited" from="CanvasLayer/ColorRect" to="." method="_on_mouse_exit"]
 [connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_submit_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/NextButton" to="." method="_on_next_button_pressed"]
