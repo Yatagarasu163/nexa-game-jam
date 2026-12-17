@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://br6pe71oegrb"]
 
 [ext_resource type="Script" uid="uid://bm86en5dkyywc" path="res://Scripts/uninteractable_furniture.gd" id="1_3kr4k"]
-[ext_resource type="Texture2D" uid="uid://c6ij1alujf8yo" path="res://Visuals/icon.svg" id="2_enifj"]
+[ext_resource type="Texture2D" uid="uid://5jfvb3kilckn" path="res://Visuals/Door.tres" id="2_3kr4k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_11oyi"]
 size = Vector2(64, 64)
@@ -10,8 +10,9 @@ size = Vector2(64, 64)
 script = ExtResource("1_3kr4k")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=485679577]
-position = Vector2(27, 31)
-texture = ExtResource("2_enifj")
+position = Vector2(32, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("2_3kr4k")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=116621079]
 

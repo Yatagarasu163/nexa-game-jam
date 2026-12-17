@@ -56,7 +56,7 @@ func spawn_objects():
 			object = door_scene.instantiate()
 		else:
 			object = window_scene.instantiate()
-		object.scale = Vector2(0.5, 0.5)
+		object.scale = Vector2(0.25, 0.25)
 		add_child(object)
 		object.global_position = world_pos - Vector2.ONE * (GameManager.item_size / 2)
 
